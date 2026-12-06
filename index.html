@@ -226,22 +226,35 @@ const ROLE=[
  {n:'Menzilli',N:16,mh:640,dmg:42,rng:240,spd:32,atk:1.4,cost:130,d:'Uzaktan ateş eder. Piyadeye karşı güçlü.'},
  {n:'Süvari',N:10,mh:1100,dmg:85,rng:0,spd:78,atk:1,cost:180,d:'Çok hızlı, hücumda çok sert. Menzilliyi ezer.'},
  {n:'Top',N:3,mh:420,dmg:130,rng:400,spd:16,atk:4,cost:220,d:'Çok uzağa atar, toplu birliklere ağır hasar.'},
- {n:'Komutan',N:8,mh:1500,dmg:75,rng:0,spd:70,atk:1,cost:0}];
-const MUL=[[1,1,1.6,1.2,1.3],[1.3,1,1,1.2,1],[1,1.6,1,1.4,1],[1,1,1,1,1],[1,1.4,1,1.3,1]];
+ {n:'Komutan',N:8,mh:1500,dmg:75,rng:0,spd:70,atk:1,cost:0},
+ {n:'Atlı okçu',N:10,mh:720,dmg:30,rng:210,spd:82,atk:1.3,cost:170,d:'Hızlı atlılar, uzaktan ok ya da kurşun yağdırır.'},
+ {n:'Ağır süvari',N:8,mh:1650,dmg:120,rng:0,spd:60,atk:1.1,cost:270,d:'Zırhlı atlılar. Hücumu durdurulamaz.'},
+ {n:'Ağır piyade',N:20,mh:1750,dmg:72,rng:0,spd:27,atk:1.1,cost:160,d:'Zırhlı seçkin piyade. Atlılara karşı duvar gibi.'}];
+const MNT=ty=>ty===2||ty===4||ty===5||ty===6,RNG=ty=>ty===1||ty===5,TYPES=[0,1,2,3,5,6,7],G2T=[null,[0,7],[1,5],[2,6],[3],[4]];
+const BOWF=new Set(['mem','krm']),BOWH=new Set(['osm','saf','mem','krm','bab','rus','leh','mac']);
+const MUL=[[1,1,1.6,1.2,1.3,1.5,1.4,.9],[1.3,1,1,1.2,1,1.1,.8,1.1],[1,1.6,1,1.4,1,1,.9,.7],[1,1,1,1,1,1,1,1.2],[1,1.4,1,1.3,1,1.2,1,.9],[1.2,1,.9,1.2,1,1,.7,1],[1.2,1.8,1.3,1.5,1.2,1.4,1,.8],[1.1,1.1,1.8,1.2,1.3,1.6,1.6,1]];
 const SIZES=[{n:'Küçük',b:1500,m:14},{n:'Büyük',b:3200,m:28},{n:'Dev',b:5000,m:42}],MAXALL=42;let BUD=1500,MAXR=14,sizeI=0;try{sizeI=Math.min(2,+localStorage.getItem('saltanat-boyut')||0)}catch(e){}BUD=SIZES[sizeI].b;MAXR=SIZES[sizeI].m;
 const EMP=[
- {id:'osm',ad:'Osmanlı İmparatorluğu',yil:'1299–1922',c:'#c8102e',c2:'#f4efe4',u:['Azap','Yeniçeri','Sipahi','Şahi Topu'],sp:'Mehter Marşı',spd:'10 saniye boyunca tüm askerlerin %40 daha hızlı, %30 daha güçlü.',bonus:'Yeniçeri tüfekleri %20 daha güçlü.',cd:45,mod:{dmg:[1,1.2,1,1]},
+ {id:'osm',ad:'Osmanlı İmparatorluğu',yil:'1299–1922',c:'#c8102e',c2:'#f4efe4',u:['Azap','Yeniçeri','Sipahi','Şahi Topu','','Akıncı','Kapıkulu Sipahisi','Cebeci'],sp:'Mehter Marşı',spd:'10 saniye boyunca tüm askerlerin %40 daha hızlı, %30 daha güçlü.',bonus:'Yeniçeri tüfekleri %20 daha güçlü.',cd:45,mod:{dmg:[1,1.2,1,1]},
   bil:'Yeniçeri Ocağı 14. yüzyılda kuruldu ve Avrupa’nın ilk düzenli, maaşlı piyade ordularından biri oldu. Fatih Sultan Mehmet 1453’te İstanbul’u dev toplarla fethetti; savaşlarda mehter takımı askerlere moral verirdi.'},
- {id:'saf',ad:'Safevi Devleti',yil:'1501–1736',c:'#1f7a4a',c2:'#f0d36b',u:['Gulam','Tüfengçi','Kızılbaş Atlı','Zamburak'],sp:'Kızılbaş Akını',spd:'Savaş alanına bedava bir Kızılbaş atlı birliği gelir.',bonus:'Atlılar %20 dayanıklı, %15 hızlı.',cd:50,mod:{hp:[1,1,1.2,1],spd:[1,1,1.15,1]},
+ {id:'saf',ad:'Safevi Devleti',yil:'1501–1736',c:'#1f7a4a',c2:'#f0d36b',u:['Gulam','Tüfengçi','Kızılbaş Atlı','Zamburak','','Türkmen Atlı Okçu','Kurçi Muhafızı','Gulam Muhafızı'],sp:'Kızılbaş Akını',spd:'Savaş alanına bedava bir Kızılbaş atlı birliği gelir.',bonus:'Atlılar %20 dayanıklı, %15 hızlı.',cd:50,mod:{hp:[1,1,1.2,1],spd:[1,1,1.15,1]},
   bil:'Safevi Devleti’ni 1501’de Şah İsmail kurdu. 1514’teki Çaldıran Savaşı’nda Yavuz Sultan Selim’in topları ve tüfekli yeniçerileri Safevi atlılarını yendi. Zamburak, deve sırtına yerleştirilmiş küçük bir toptu.'},
- {id:'mem',ad:'Memlük Sultanlığı',yil:'1250–1517',c:'#d9a400',c2:'#7a1f1f',u:['Halka Piyadesi','Memlük Okçusu','Memlük Atlısı','Mancınık'],sp:'Ok Yağmuru',spd:'Haritada seçtiğin yere ok yağdırır.',bonus:'Okçuların menzili daha uzun.',cd:40,mod:{rng:[0,45,0,0]},
+ {id:'mem',ad:'Memlük Sultanlığı',yil:'1250–1517',c:'#d9a400',c2:'#7a1f1f',u:['Halka Piyadesi','Memlük Okçusu','Memlük Atlısı','Mancınık','','Bedevi Atlı Okçu','Hassekî Süvarisi','Halka Muhafızı'],sp:'Ok Yağmuru',spd:'Haritada seçtiğin yere ok yağdırır.',bonus:'Okçuların menzili daha uzun.',cd:40,mod:{rng:[0,45,0,0]},
   bil:'Memlükler Mısır ve Suriye’yi yaklaşık 250 yıl yönetti; 1260’ta Ayn Calut’ta Moğolları durdurdular. Yavuz Sultan Selim 1516 Mercidabık ve 1517 Ridaniye savaşlarıyla Memlük Sultanlığı’na son verdi.'},
- {id:'hab',ad:'Habsburg İmparatorluğu',yil:'16.–19. yüzyıl',c:'#2a2a2a',c2:'#f2c200',u:['Landsknecht','Arkebüzcü','Kürasiyer','Kuşatma Topu'],sp:'Savunma Hattı',spd:'Bütün birlikler toparlanır ve 8 saniye boyunca hasarın yarısını alır.',bonus:'Piyadeler %30 dayanıklı.',cd:50,mod:{hp:[1.3,1,1,1],dmg:[1,1,1,1.15]},
+ {id:'hab',ad:'Habsburg İmparatorluğu',yil:'16.–19. yüzyıl',c:'#2a2a2a',c2:'#f2c200',u:['Landsknecht','Arkebüzcü','Kürasiyer','Kuşatma Topu','','Karabina Atlısı','Kara Süvari','Doppelsöldner'],sp:'Savunma Hattı',spd:'Bütün birlikler toparlanır ve 8 saniye boyunca hasarın yarısını alır.',bonus:'Piyadeler %30 dayanıklı.',cd:50,mod:{hp:[1.3,1,1,1],dmg:[1,1,1,1.15]},
   bil:'Osmanlılar Habsburg başkenti Viyana’yı iki kez kuşattı: 1529’da Kanuni Sultan Süleyman, 1683’te Merzifonlu Kara Mustafa Paşa. İki kuşatmada da şehir alınamadı.'},
- {id:'leh',ad:'Lehistan',yil:'1569–1795',c:'#efe9da',c2:'#b3202a',u:['Mızrakçı','Hayduk Tüfekçi','Kanatlı Süvari','Leh Topu'],sp:'Husarz Hücumu',spd:'Savaş alanına çok güçlü bir kanatlı süvari birliği gelir.',bonus:'Süvariler %25 daha güçlü.',cd:55,mod:{dmg:[1,1,1.25,1]},
+ {id:'leh',ad:'Lehistan',yil:'1569–1795',c:'#efe9da',c2:'#b3202a',u:['Mızrakçı','Hayduk Tüfekçi','Kanatlı Süvari','Leh Topu','','Hafif Atlı Okçu','Pancerni','Hayduk Muhafızı'],sp:'Husarz Hücumu',spd:'Savaş alanına çok güçlü bir kanatlı süvari birliği gelir.',bonus:'Süvariler %25 daha güçlü.',cd:55,mod:{dmg:[1,1,1.25,1]},
   bil:'Lehistan’ın kanatlı süvarileri (husarz) sırtlarındaki tüylü kanatlarla ünlüydü. 1683’te Kral Jan Sobieski komutasında Viyana kuşatmasının kırılmasında büyük rol oynadılar.'},
- {id:'rus',ad:'Rus Çarlığı',yil:'1547–1721',c:'#2e4f9e',c2:'#f0c75e',u:['Mızraklı Piyade','Strelets','Kazak Atlısı','Rus Topu'],sp:'Kış Generali',spd:'Düşman askerleri 10 saniye yavaşlar.',bonus:'Birlikler %12 daha ucuz.',cd:45,mod:{cost:.88,hp:[1.1,1,1,1]},
-  bil:'Streletsler, 16. yüzyılda Korkunç İvan döneminde kurulan tüfekli Rus piyadeleriydi. 1711 Prut Seferi’nde Baltacı Mehmet Paşa, Deli Petro’nun ordusunu kuşatıp barışa zorladı.'}];
+ {id:'rus',ad:'Rus Çarlığı',yil:'1547–1721',c:'#2e4f9e',c2:'#f0c75e',u:['Mızraklı Piyade','Strelets','Kazak Atlısı','Rus Topu','','Kazak Atlı Okçu','Boyar Süvarisi','Seçkin Strelets'],sp:'Kış Generali',spd:'Düşman askerleri 10 saniye yavaşlar.',bonus:'Birlikler %12 daha ucuz.',cd:45,mod:{cost:.88,hp:[1.1,1,1,1]},
+  bil:'Streletsler, 16. yüzyılda Korkunç İvan döneminde kurulan tüfekli Rus piyadeleriydi. 1711 Prut Seferi’nde Baltacı Mehmet Paşa, Deli Petro’nun ordusunu kuşatıp barışa zorladı.'},
+ {id:'krm',ad:'Kırım Hanlığı',yil:'1441–1783',c:'#2f7fb8',c2:'#f2d04a',u:['Tatar Piyadesi','Tatar Okçusu','Tatar Atlısı','Kırım Topu','','Tatar Atlı Okçu','Han Muhafızı','Nogay Piyadesi'],sp:'Tatar Akını',spd:'Savaş alanına iki atlı okçu birliği gelir.',bonus:'Atlı okçular %15 hızlı ve güçlü.',cd:50,mod:{spd:[1,1,1,1,1,1.15,1,1],dmg:[1,1,1,1,1,1.15,1,1]},
+  bil:'Kırım Hanlığı 1441’de kuruldu ve 1475’ten sonra Osmanlı’ya bağlandı. Tatar atlı okçuları Osmanlı seferlerinin öncü kuvvetiydi. Hanlık 1783’te Rusya tarafından ilhak edildi.'},
+ {id:'ven',ad:'Venedik Cumhuriyeti',yil:'697–1797',c:'#6a1f4a',c2:'#e8c45a',u:['Venedik Piyadesi','Arkebüzcü','Stradiot','Kadırga Topu','','Atlı Arkebüzcü','Kondotiyer Süvarisi','Schiavoni'],sp:'Kandiye Surları',spd:'Bütün birlikler toparlanır ve 8 saniye boyunca hasarın yarısını alır.',bonus:'Toplar ve arkebüzcüler %15 güçlü.',cd:50,mod:{dmg:[1,1.15,1,1.15,1,1,1,1]},
+  bil:'Venedik, Doğu Akdeniz ticaretine hükmeden bir deniz cumhuriyetiydi. Osmanlılar Girit’i, 1648’de başlayan uzun Kandiye kuşatmasının ardından 1669’da aldı.'},
+ {id:'mac',ad:'Macaristan Krallığı',yil:'1000–1526',c:'#b5542a',c2:'#f4efe4',u:['Macar Piyadesi','Tüfekli Hayduk','Macar Hussarı','Macar Topu','','Kuman Atlı Okçu','Kara Ordu Süvarisi','Kara Ordu Piyadesi'],sp:'Kara Ordu',spd:'10 saniye boyunca bütün birlikler %30 güçlü, %40 hızlı.',bonus:'Süvariler %20 daha güçlü.',cd:48,mod:{dmg:[1,1,1.2,1,1,1,1.2,1]},
+  bil:'Hunyadi Yanoş 1456’da Belgrad’ı Fatih Sultan Mehmet’e karşı savundu. Kral Matyas Korvin paralı askerlerden oluşan ünlü Kara Ordu’yu kurdu. 1526’da Mohaç’ta Kanuni Sultan Süleyman Macar ordusunu yendi.'},
+ {id:'bab',ad:'Babür İmparatorluğu',yil:'1526–1857',c:'#0f6b6b',c2:'#e8c45a',u:['Babür Piyadesi','Tüfekçi','Babür Süvarisi','Babür Topu','','Atlı Okçu','Savaş Fili','Racput Muhafızı'],sp:'Panipat Topçusu',spd:'Haritada seçtiğin yere top yağdırır.',bonus:'Savaş filleri çok dayanıklı.',cd:45,mod:{hp:[1,1,1,1,1,1,1.35,1],spd:[1,1,1,1,1,1,.72,1]},
+  bil:'Babür Şah 1526’da Panipat’ta topçu ve tüfekçilerle Delhi Sultanlığı’nı yenip Babür İmparatorluğu’nu kurdu. Babür ordusunda savaş filleri de kullanılırdı. Taç Mahal’i Babür hükümdarı Şah Cihan yaptırdı.'}];
 const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 const RIVER=y=>800+Math.sin(y/140)*38+Math.sin(y/53)*10;
 {const b=bg.getContext('2d');let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
@@ -276,7 +289,12 @@ function flag(c,id,x,y,w,h,t){c.save();c.translate(x,y);const wv=k=>Math.sin(t*4
  const band=(cols)=>cols.forEach((col,i)=>{c.fillStyle=col;c.fillRect(0,i*h/cols.length-3,w,h/cols.length+6)});
  if(id==='osm'){band(['#c8102e']);c.fillStyle='#fff';c.beginPath();c.arc(w*.42,h/2,h*.3,0,7);c.fill();c.fillStyle='#c8102e';c.beginPath();c.arc(w*.5,h/2,h*.25,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(w*.68,h/2,h*.09,0,7);c.fill()}
  else if(id==='saf'){band(['#1f7a4a']);c.fillStyle='#f0d36b';c.beginPath();c.arc(w/2,h/2,h*.22,0,7);c.fill();for(let i=0;i<10;i++){const a=i*Math.PI/5;c.fillRect(w/2+Math.cos(a)*h*.32-2,h/2+Math.sin(a)*h*.32-2,4,4)}}
- else if(id==='mem')band(['#d9a400','#7a1f1f','#d9a400']);else if(id==='hab')band(['#2a2a2a','#f2c200']);else if(id==='leh')band(['#f4f1ea','#c8102e']);else band(['#fff','#2e4f9e','#c8102e']);c.restore()}
+ else if(id==='mem')band(['#d9a400','#7a1f1f','#d9a400']);else if(id==='hab')band(['#2a2a2a','#f2c200']);else if(id==='leh')band(['#f4f1ea','#c8102e']);else if(id==='rus')band(['#fff','#2e4f9e','#c8102e']);
+ else if(id==='krm'){band(['#2f7fb8']);c.strokeStyle='#f2d04a';c.lineWidth=Math.max(1.5,h*.09);c.beginPath();c.moveTo(w*.5,h*.8);c.lineTo(w*.5,h*.3);c.moveTo(w*.32,h*.25);c.lineTo(w*.5,h*.45);c.lineTo(w*.68,h*.25);c.stroke()}
+ else if(id==='ven'){band(['#8b1a2b']);c.fillStyle='#e8c45a';c.beginPath();c.arc(w*.45,h*.5,h*.26,0,7);c.fill();c.fillRect(w*.6,h*.2,w*.08,h*.6)}
+ else if(id==='mac')band(['#c8102e','#f4efe4','#c8102e','#f4efe4','#c8102e','#f4efe4','#c8102e','#f4efe4']);
+ else if(id==='bab'){band(['#0f6b6b']);c.fillStyle='#e8c45a';c.beginPath();c.arc(w*.5,h*.5,h*.24,0,7);c.fill();c.fillStyle='#0f6b6b';c.beginPath();c.arc(w*.56,h*.46,h*.2,0,7);c.fill()}
+ c.restore()}
 
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(g)},${f(b)})`}
 
@@ -293,17 +311,25 @@ const CMD={
  leh:[{ad:'III. Jan Sobieski',b:'hucum',bd:'Atlı hücumları çok daha sert.',bil:'Lehistan Kralı III. Jan Sobieski, 1683’te Viyana önünde tarihin en büyük süvari hücumlarından birini yönetti.'},
   {ad:'Jan Karol Chodkiewicz',b:'piyade',bd:'Piyadeler %20 daha dayanıklı.',bil:'Chodkiewicz 1621 Hotin Savaşı’nda Leh ordusuna komuta etti; kuşatma sırasında hastalanıp öldü.'}],
  rus:[{ad:'Korkunç İvan',b:'top',bd:'Toplar %30 daha güçlü.',bil:'Korkunç İvan 1552’de Kazan’ı uzun bir kuşatmanın ardından aldı; Strelets birliklerini o kurdu.'},
-  {ad:'Deli Petro',b:'hp',bd:'Bütün birlikler %10 daha dayanıklı.',bil:'Deli Petro Rus ordusunu Avrupa usulüne göre yeniledi. 1711 Prut Seferi’nde Osmanlı ordusu tarafından kuşatıldı.'}]};
+  {ad:'Deli Petro',b:'hp',bd:'Bütün birlikler %10 daha dayanıklı.',bil:'Deli Petro Rus ordusunu Avrupa usulüne göre yeniledi. 1711 Prut Seferi’nde Osmanlı ordusu tarafından kuşatıldı.'}],
+ krm:[{ad:'I. Devlet Giray',b:'atli',bd:'Atlılar %20 güçlü, %10 hızlı.',bil:'Kırım Hanı I. Devlet Giray 1571’de Moskova’ya kadar akın etti ve şehri ateşe verdi.'},
+  {ad:'Gazi II. Giray',b:'hucum',bd:'Atlı hücumları çok daha sert.',bil:'“Bozkurt” lakaplı Gazi II. Giray, Osmanlı’nın Macaristan seferlerinde Tatar süvarisine komuta etti; şiirleriyle de tanınırdı.'}],
+ ven:[{ad:'Francesco Morosini',b:'moral',bd:'Komutan çevresi daha geniş, birlikler zor bozulur.',bil:'Francesco Morosini Kandiye’yi yıllarca savundu ve şehri ancak 1669’da Osmanlılara teslim etti.'},
+  {ad:'Sebastiano Venier',b:'top',bd:'Toplar %30 daha güçlü.',bil:'Sebastiano Venier 1571 İnebahtı Deniz Savaşı’nda Venedik donanmasına komuta etti.'}],
+ mac:[{ad:'Hunyadi Yanoş',b:'moral',bd:'Komutan çevresi daha geniş, birlikler zor bozulur.',bil:'Hunyadi Yanoş 1456’da Belgrad’ı savundu ve Fatih Sultan Mehmet’in kuşatmasını kaldırmasını sağladı.'},
+  {ad:'Matyas Korvin',b:'hp',bd:'Bütün birlikler %10 daha dayanıklı.',bil:'Kral Matyas Korvin, döneminin en güçlü ordularından biri sayılan paralı Kara Ordu’yu kurdu.'}],
+ bab:[{ad:'Babür Şah',b:'top',bd:'Toplar %30 daha güçlü.',bil:'Babür Şah 1526 Panipat Savaşı’nda arabaları zincirleyip arkasına top ve tüfekçi yerleştirdi; bu taktiği Osmanlılardan öğrenmişti.'},
+  {ad:'Ekber Şah',b:'tufek',bd:'Tüfekli birlikler %20 daha güçlü.',bil:'Ekber Şah Babür İmparatorluğu’nu Hindistan’ın büyük bölümüne yaydı ve 49 yıl hüküm sürdü.'}]};
 const cmdOf=o=>CMD[EMP[S.p[o].e].id][S.p[o].cmd||0];
 let cmdSel=0;
 const COARSE=matchMedia('(pointer:coarse)').matches;let LOWGFX=COARSE;try{const g=localStorage.getItem('saltanat-grafik');if(g)LOWGFX=g==='hafif'}catch(e){}
 let RAIN=true;try{RAIN=localStorage.getItem('saltanat-hava')!=='acik'}catch(e){}
 let mode=null,me=0,myEmp=-1,diff=1,S=null,peer=null,conn=null,gEmps=[0,0],sendAcc=0,running=false,phase='',joinCode='';
-let cnt=[4,3,2,1],D=null,sel=new Set(),marks=new Map(),aim=false,myArmy=null,foeArmy=null,ai=null;
+let cnt=[4,3,2,1,0,1,0,1],D=null,sel=new Set(),marks=new Map(),aim=false,myArmy=null,foeArmy=null,ai=null;
 
 // ---------- ekranlar ----------
 function show(id){for(const s of document.querySelectorAll('.scr,#game'))s.classList.toggle('on',s.id===id)}
-function flagCss(e){const f={osm:'linear-gradient(#c8102e,#c8102e)',saf:'linear-gradient(#1f7a4a,#1f7a4a)',mem:'linear-gradient(#d9a400 0 40%,#7a1f1f 40% 60%,#d9a400 60%)',hab:'linear-gradient(#2a2a2a 50%,#f2c200 50%)',leh:'linear-gradient(#f4f1ea 50%,#c8102e 50%)',rus:'linear-gradient(#fff 33%,#2e4f9e 33% 66%,#c8102e 66%)'};return f[EMP[e].id]}
+function flagCss(e){const f={osm:'linear-gradient(#c8102e,#c8102e)',saf:'linear-gradient(#1f7a4a,#1f7a4a)',mem:'linear-gradient(#d9a400 0 40%,#7a1f1f 40% 60%,#d9a400 60%)',hab:'linear-gradient(#2a2a2a 50%,#f2c200 50%)',leh:'linear-gradient(#f4f1ea 50%,#c8102e 50%)',rus:'linear-gradient(#fff 33%,#2e4f9e 33% 66%,#c8102e 66%)',krm:'linear-gradient(#2f7fb8,#2f7fb8)',ven:'linear-gradient(#8b1a2b,#8b1a2b)',mac:'repeating-linear-gradient(#c8102e 0 3px,#f4efe4 3px 6px)',bab:'linear-gradient(#0f6b6b,#0f6b6b)'};return f[EMP[e].id]}
 function renderPick(){
  $('empGrid').innerHTML=EMP.map((e,i)=>`<button class="emp${i===myEmp?' sel':''}" data-e="${i}"><h3><span class="flag" style="background:${flagCss(i)}"></span>${e.ad}</h3><div class="y">${e.yil}</div><p><b>${e.sp}:</b> ${e.spd}</p><p><b>Üstünlük:</b> ${e.bonus}</p><p style="opacity:.8">${e.u.join(' · ')}</p></button>`).join('');
  $('empFact').textContent=myEmp<0?'Bir imparatorluk seç; her birinin askerleri, özel gücü ve tarihi farklı.':'Biliyor muydun? '+EMP[myEmp].bil;
@@ -332,7 +358,7 @@ function renderArmy(){renderSize();const CL=CMD[EMP[myEmp].id];if(cmdSel>=CL.len
  $('cmdCards').innerHTML=CL.map((c,i)=>`<button style="text-align:left" class="emp${i===cmdSel?' sel':''}" data-c="${i}"><h3>${c.ad}</h3><p><b>Komutanlık:</b> ${c.bd}</p><p style="opacity:.8">${c.bil}</p></button>`).join('');
  const E=EMP[myEmp],sp=spent(myEmp,cnt),tot=cnt.reduce((a,b)=>a+b,0);
  $('budT').textContent=(BUD-sp)+' akçe kaldı · '+tot+' birlik';
- $('ucards').innerHTML=ROLE.slice(0,4).map((R,ty)=>`<div class="uc"><h3>${E.u[ty]}</h3><div class="r">${R.n} · ${R.N} asker · ${ucost(myEmp,ty)} akçe</div><p class="st">${R.d}</p><div class="cnt"><button data-a="-1" data-t="${ty}" aria-label="azalt">−</button><b>${cnt[ty]}</b><button data-a="1" data-t="${ty}" aria-label="artır">+</button></div></div>`).join('');
+ $('ucards').innerHTML=TYPES.map(ty=>[ROLE[ty],ty]).map(([R,ty])=>`<div class="uc"><h3>${E.u[ty]}</h3><div class="r">${R.n} · ${R.N} asker · ${ucost(myEmp,ty)} akçe</div><p class="st">${R.d}</p><div class="cnt"><button data-a="-1" data-t="${ty}" aria-label="azalt">−</button><b>${cnt[ty]}</b><button data-a="1" data-t="${ty}" aria-label="artır">+</button></div></div>`).join('');
  $('bArmyGo').disabled=tot===0}
 $('ucards').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const ty=+b.dataset.t,a=+b.dataset.a;const n=[...cnt];n[ty]=Math.max(0,n[ty]+a);
  if(a>0&&(spent(myEmp,n)>BUD||n.reduce((x,y)=>x+y,0)>MAXR))return;cnt=n;renderArmy()});
@@ -342,18 +368,18 @@ $('sizeRow').addEventListener('click',e=>{const b=e.target.closest('[data-z]');i
 $('cmdCards').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cmdSel=+b.dataset.c;renderArmy()});
 
 // ---------- diziliş geometrisi ----------
-const DEFC=[[12,6],[8,4],[5,4],[1,1],[4,4]],SP=[[10,11],[11,12],[17,20],[0,0],[17,20]];
+const DEFC=[[12,6],[8,4],[5,4],[1,1],[4,4],[5,4],[4,4],[10,5]],SP=[[10,11],[11,12],[17,20],[0,0],[17,20],[17,20],[19,22],[10,11]];
 function geo(ty,f){if(ty===3)return{c:1,r:1,dx:0,dy:0,w:40,d:30};const N=ty===4?8:ROLE[ty].N;let c=ty===4?4:(f|0)<=1?DEFC[ty][f|0]:Math.max(2,Math.min(N,f|0));const r=Math.ceil(N/c),dx=SP[ty][0],dy=SP[ty][1];
  return{c,r,dx,dy,w:(c-1)*dx+14,d:(r-1)*dy+14}}
 const rad=u=>{const g=geo(u.ty,u.f);return u.ty===3?24:g.w*.35+g.d*.5};
-function layout(list,side){const out=[],by=[[],[],[],[],[]];list.forEach(ty=>by[ty].push(ty));
+function layout(list,side){const out=[],by=[[],[],[],[],[],[],[],[]];list.forEach(ty=>by[ty].push(ty));
  const X=x=>side?W-x:x,col=(ty,x,ys)=>ys.forEach(y=>out.push({ty,x:X(x),y,f:0}));
  const line=(n,gap,cy=450)=>Array.from({length:n},(_,i)=>cy+(i-(n-1)/2)*gap);
  const cols=(ty,xs,per,gap)=>{const n=by[ty].length;for(let c=0,i=0;i<n;c++){const k=Math.min(per,n-i);col(ty,xs[Math.min(c,xs.length-1)]-(c>=xs.length?(c-xs.length+1)*60:0),line(k,gap));i+=k}};
- const ni=by[0].length,iw=geo(0,0).w+16;cols(0,[400,330,260],7,iw);
+ const iw=geo(0,0).w+16,inf=[...by[7],...by[0]],ni=inf.length;for(let c=0,i=0;i<ni;c++){const k=Math.min(7,ni-i),ys=line(k,iw).sort((p,q)=>Math.abs(p-450)-Math.abs(q-450)),x=[400,330,260][Math.min(c,2)]-(c>2?(c-2)*60:0);for(let j=0;j<k;j++)out.push({ty:inf[i+j],x:X(x),y:ys[j],f:0});i+=k}
  cols(1,[480,200,130],8,geo(1,0).w+18);
- const nc=by[2].length,top=Math.max(110,450-(Math.min(ni,7)*iw)/2-80),bot=Math.min(790,450+(Math.min(ni,7)*iw)/2+80);
- for(let i=0;i<nc;i++)out.push({ty:2,x:X(Math.max(90,360-Math.floor(i/2)*70)),y:(i%2?bot:top)+(i>=10?(i%2?-1:1)*90:0),f:0});
+ const mt=[...by[6],...by[2],...by[5]],nc=mt.length,top=Math.max(110,450-(Math.min(ni,7)*iw)/2-80),bot=Math.min(790,450+(Math.min(ni,7)*iw)/2+80);
+ for(let i=0;i<nc;i++)out.push({ty:mt[i],x:X(Math.max(90,(mt[i]===5?440:360)-Math.floor(i/2)*70)),y:(i%2?bot:top)+(i>=10?(i%2?-1:1)*90:0),f:0});
  cols(3,[180,110],6,120);
  if(by[4].length)out.push({ty:4,x:X(265),y:450,f:0});
  for(const u of out){u.y=Math.max(60,Math.min(840,u.y))}return out}
@@ -376,12 +402,12 @@ $('bReady').onclick=()=>{if(phase!=='deploy')return;myArmy={c:cmdSel,l:D.regs.ma
 function mkP(e,c=0){return{e,cmd:c,sp:25,buff:0,slow:0,sh:0,cl:0}}
 let nid=1;
 function mkReg(o,ty,x,y,f,el){const md=EMP[S.p[o].e].mod,R=ROLE[ty];let mh=R.mh*((md.hp||[])[ty]||1),dmg=R.dmg*((md.dmg||[])[ty]||1),sm=1;if(el){mh=1800;dmg=140}
- const cb=cmdOf(o).b;if(cb==='top'&&ty===3)dmg*=1.3;if(cb==='tufek'&&ty===1)dmg*=1.2;if(cb==='hp')mh*=1.1;if(cb==='atli'&&ty===2){dmg*=1.2;sm=1.1}if(cb==='piyade'&&ty===0)mh*=1.2;
+ const cb=cmdOf(o).b;if(cb==='top'&&ty===3)dmg*=1.3;if(cb==='tufek'&&RNG(ty))dmg*=1.2;if(cb==='hp')mh*=1.1;if(cb==='atli'&&(ty===2||ty===5||ty===6)){dmg*=1.2;sm=1.1}if(cb==='piyade'&&(ty===0||ty===7))mh*=1.2;
  return{id:nid++,o,ty,x,y,a:o?Math.PI:0,f:f?1:0,hp:mh,mh,dmg,rng:R.rng+((md.rng||[])[ty]||0),spd:R.spd*((md.spd||[])[ty]||1)*sm,atk:R.atk,at:Math.random()*.5,ord:'hold',tx:x,ty2:y,tgt:0,st:0,el:el?1:0,mv:0,mt:0}}
 function startBattle(){nid=1;const A=[me===0?myArmy:foeArmy,me===0?foeArmy:myArmy];
  const cl=o=>Math.max(0,Math.min(CMD[EMP[gEmps[o]].id].length-1,A[o].c|0));
  S={t:0,r:[],pr:[],over:-1,p:[mkP(gEmps[0],cl(0)),mkP(gEmps[1],cl(1))],tot:[0,0]};
- A.forEach((a,o)=>{let hc=0;const l=a.l.filter(u=>(u.ty|0)!==4).slice(0,MAXALL);const c=a.l.find(u=>(u.ty|0)===4)||{ty:4,x:o?W-265:265,y:450};l.push(c);l.forEach(u=>{const ty=Math.max(0,Math.min(4,u.ty|0));const g={x:+u.x||0,y:+u.y||0};clampZone(g,o);const rg=mkReg(o,ty,g.x,g.y,u.f);if(isFinite(+u.a)&&u.a!==undefined)rg.a=+u.a;S.r.push(rg)})});
+ A.forEach((a,o)=>{let hc=0;const l=a.l.filter(u=>(u.ty|0)!==4).slice(0,MAXALL);const c=a.l.find(u=>(u.ty|0)===4)||{ty:4,x:o?W-265:265,y:450};l.push(c);l.forEach(u=>{const ty=Math.max(0,Math.min(7,u.ty|0));const g={x:+u.x||0,y:+u.y||0};clampZone(g,o);const rg=mkReg(o,ty,g.x,g.y,u.f);if(isFinite(+u.a)&&u.a!==undefined)rg.a=+u.a;S.r.push(rg)})});
  S.tot=[0,1].map(o=>S.r.filter(r=>r.o===o).reduce((s,r)=>s+r.mh,0));
  if(mode==='ai')ai={t:2,go:[8,6,4][diff]};
  if(mode==='host'&&conn&&conn.open)conn.send({t:'start',e:gEmps,c:[S.p[0].cmd,S.p[1].cmd]});
@@ -406,13 +432,13 @@ const inRiver=(x,y)=>Math.abs(x-RIVER(y))<32&&!BR.some(b=>Math.abs(y-b)<32);
 function angTo(a,b){let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d}
 function hurt(T,d){if(T.dead)return;if(S.p[T.o].sh>0)d*=.5;T.hp-=d;if(T.hp<=0){T.hp=0;T.dead=1}}
 function deal(r,T,contact){const p=S.p[r.o],g=geo(r.ty,r.f);let d=r.dmg*(p.buff>0?1.3:1)*MUL[r.ty][T.ty]*(.35+.65*r.hp/r.mh);
- if(r.ty===1&&contact)d*=.5;if(r.ty===1&&geo(1,r.f).r<=2)d*=1.15;if(T.ty!==3&&geo(T.ty,T.f).r>=3&&r.ty===2)d*=.7;
+ if(RNG(r.ty)&&contact)d*=.5;if(r.ty===1&&geo(1,r.f).r<=2)d*=1.15;if(T.ty!==3&&geo(T.ty,T.f).r>=3&&(r.ty===2||r.ty===6))d*=.7;
  const side=Math.abs(angTo(T.a,Math.atan2(r.y-T.y,r.x-T.x)));if(side>2.1)d*=1.6;else if(side>1.1)d*=1.3;
- if((r.ty===2||r.ty===4)&&r.mt>.8){d*=cmdOf(r.o).b==='hucum'?2.3:1.8}r.mt=0;
+ if((r.ty===2||r.ty===4||r.ty===6)&&r.mt>.8){d*=cmdOf(r.o).b==='hucum'?2.3:1.8}r.mt=0;
  const cm=S._cm&&S._cm[r.o];if(cm&&r!==cm&&Math.hypot(cm.x-r.x,cm.y-r.y)<auraR(r.o))d*=1.15;
  if(r.ty===3){for(const e of S.r)if(e.o!==r.o&&!e.dead&&Math.hypot(e.x-T.x,e.y-T.y)<80)hurt(e,e===T?d:d*.5)}else hurt(T,d);
  const fx=r.x+Math.cos(r.a)*g.d/2,fy=r.y+Math.sin(r.a)*g.d/2,tx=T.x+(Math.random()-.5)*30,ty=T.y+(Math.random()-.5)*30,mem=EMP[p.e].id==='mem';
- const k=contact&&r.ty!==3?4:r.ty===1?(mem?1:0):r.ty===3?(mem?5:2):4;
+ const pid=EMP[p.e].id,k=contact&&r.ty!==3?4:r.ty===1?(BOWF.has(pid)?1:0):r.ty===5?(BOWH.has(pid)?1:0):r.ty===3?(mem?5:2):4;
  for(let i=0;i<(k===0||k===1?3:1);i++)S.pr.push({a:k===4?[tx,ty]:[fx+(Math.random()-.5)*30,fy+(Math.random()-.5)*30],b:[tx+(Math.random()-.5)*20,ty+(Math.random()-.5)*20],k,t:-i*.06,life:[.15,.4,.6,0,.2,.7][k]})}
 function step(dt){S.t+=dt;const CM=[0,1].map(o=>S.r.find(r=>r.o===o&&r.ty===4&&!r.dead));S._cm=CM;
  [0,1].forEach(o=>{if(!CM[o]&&!S.p[o].cl){S.p[o].cl=1;for(const r of S.r)if(r.o===o&&!r.st&&r.hp<r.mh*.5&&Math.random()<.5){r.st=1;r.tgt=0;r.ord='rout'}}});
@@ -420,7 +446,7 @@ function step(dt){S.t+=dt;const CM=[0,1].map(o=>S.r.find(r=>r.o===o&&r.ty===4&&!
  for(const r of S.r){if(r.dead)continue;const p=S.p[r.o];r.at-=dt;r.mv=0;
   const spd=r.spd*(p.buff>0?1.35:1)*(p.slow>0?.5:1)*(r.ty!==3&&r.ty!==4&&geo(r.ty,r.f).r>=3?.85:1)*(inRiver(r.x,r.y)?.5:1);
   if(r.st){r.ch=1;const ex=r.o?W+90:-90;r.a=r.o?0:Math.PI;r.x+=(ex>r.x?1:-1)*spd*1.15*dt;r.mv=1;if(r.x<-80||r.x>W+80){r.dead=1;r.gone=1}continue}
-  const rr=rad(r),melee=r.ty===0||r.ty===2;let near=null,nd=1e9,con=null,cd=1e9;
+  const rr=rad(r),melee=!RNG(r.ty)&&r.ty!==3;let near=null,nd=1e9,con=null,cd=1e9;
   for(const e of S.r){if(e.o===r.o||e.dead)continue;const d=Math.hypot(e.x-r.x,e.y-r.y)-rr-rad(e);if(!e.st&&d<nd){nd=d;near=e}if(d<=8&&d<cd){cd=d;con=e}}
   let T=r.tgt?S.r.find(e=>e.id===r.tgt&&!e.dead):null;if(r.tgt&&!T){r.tgt=0;if(r.ord==='charge'&&!near)r.ord='hold'}
   const ed=e=>Math.hypot(e.x-r.x,e.y-r.y)-rr-rad(e);let fight=null,to=null,contact=false;
@@ -428,7 +454,7 @@ function step(dt){S.t+=dt;const CM=[0,1].map(o=>S.r.find(r=>r.o===o&&r.ty===4&&!
   else if(r.ord==='charge'){const X=T||near;if(X){if(!melee&&ed(X)<=r.rng)fight=X;else to=[X.x,X.y]}}
   else if(r.ord==='move'){to=[r.tx,r.ty2];if(Math.hypot(r.tx-r.x,r.ty2-r.y)<4){r.ord='hold';to=null}}
   else if(!melee&&near&&nd<=r.rng)fight=near;
-  r.ch=Math.max(0,Math.min(1,(r.ch||0)+(contact?dt*(r.ty===2||r.ty===4?2:1.2):-dt*(to?.3:.18))));
+  r.ch=Math.max(0,Math.min(1,(r.ch||0)+(contact?dt*(MNT(r.ty)?2:1.2):-dt*(to?.3:.18))));
   if(fight){r.a+=angTo(r.a,Math.atan2(fight.y-r.y,fight.x-r.x))*Math.min(1,dt*4);if(r.at<=0){r.at=r.atk*(p.slow>0?1.3:1);deal(r,fight,contact)}r.mt=0}
   else if(to){const dx=to[0]-r.x,dy=to[1]-r.y,L=Math.hypot(dx,dy)||1,s=Math.min(L,spd*dt);r.x+=dx/L*s;r.y+=dy/L*s;r.a+=angTo(r.a,Math.atan2(dy,dx))*Math.min(1,dt*5);r.mv=1;r.mt+=dt}
   else{r.mt=0;if(r.fa!=null&&(!near||nd>260))r.a+=angTo(r.a,r.fa)*Math.min(1,dt*4);else if(near)r.a+=angTo(r.a,Math.atan2(near.y-r.y,near.x-r.x))*Math.min(1,dt*1.5)}
@@ -444,8 +470,12 @@ function special(pi,x,y){const p=S.p[pi],id=EMP[p.e].id,X=pi?W-60:60;
  if(id==='osm')p.buff=10;else if(id==='saf')S.r.push(mkReg(pi,2,X,450,0));else if(id==='leh')S.r.push(mkReg(pi,2,X,450,0,1));
  else if(id==='hab'){p.sh=8;for(const r of S.r)if(r.o===pi&&!r.st)r.hp=Math.min(r.mh,r.hp+r.mh*.2)}
  else if(id==='rus')S.p[1-pi].slow=10;
+ else if(id==='krm'){S.r.push(mkReg(pi,5,X,330,0));S.tot[pi]+=S.r[S.r.length-1].mh;S.r.push(mkReg(pi,5,X,570,0))}
+ else if(id==='ven'){p.sh=8;for(const r of S.r)if(r.o===pi&&!r.st)r.hp=Math.min(r.mh,r.hp+r.mh*.2)}
+ else if(id==='mac'){p.buff=10}
+ else if(id==='bab'){for(const r of S.r)if(r.o!==pi&&Math.hypot(r.x-x,r.y-y)<130)hurt(r,280);for(let k=0;k<10;k++){const tx=x+(Math.random()-.5)*220,ty=y+(Math.random()-.5)*220;S.pr.push({a:[pi?W-40:40,ty],b:[tx,ty],k:2,t:-Math.random()*.5,life:.8})}}
  else if(id==='mem'){for(const r of S.r)if(r.o!==pi&&Math.hypot(r.x-x,r.y-y)<130)hurt(r,260);for(let k=0;k<26;k++){const tx=x+(Math.random()-.5)*220,ty=y+(Math.random()-.5)*220;S.pr.push({a:[tx-80,ty-260],b:[tx,ty],k:1,t:-Math.random()*.4,life:.55})}}
- if(S.r.length&&(id==='saf'||id==='leh'))S.tot[pi]+=S.r[S.r.length-1].mh}
+ if(S.r.length&&(id==='saf'||id==='leh'||id==='krm'))S.tot[pi]+=S.r[S.r.length-1].mh}
 function act(pi,c){if(!S||S.over>=0||phase!=='battle')return;const own=(c.ids||[]).map(i=>S.r.find(r=>r.id===i&&r.o===pi&&!r.dead&&!r.st)).filter(Boolean);
  if(c.c==='mv'&&own.length){const cx=own.reduce((s,r)=>s+r.x,0)/own.length,cy=own.reduce((s,r)=>s+r.y,0)/own.length;
   for(const r of own){r.ord='move';r.tgt=0;r.fa=null;r.tx=Math.max(20,Math.min(W-20,c.x+(r.x-cx)));r.ty2=Math.max(30,Math.min(H-30,c.y+(r.y-cy)))}}
@@ -459,17 +489,17 @@ function act(pi,c){if(!S||S.over>=0||phase!=='battle')return;const own=(c.ids||[
  else if(c.c==='sp'){const p=S.p[pi];if(p.sp>0)return;p.sp=EMP[p.e].cd;special(pi,+c.x||800,+c.y||450)}}
 
 // ---------- yapay zekâ ----------
-function aiArmy(){const e=gEmps[1],b=BUD*[.77,1,1.23][diff],c=[0,0,0,0];let left=b;const w=[.4,.26,.21,.13];
- while(c.reduce((a,x)=>a+x,0)<MAXR){let r=Math.random(),ty=0;for(;ty<3;ty++){if(r<w[ty])break;r-=w[ty]}if(ucost(e,ty)>left){const ch=[0,1,2,3].find(t=>ucost(e,t)<=left);if(ch==null)break;ty=ch}c[ty]++;left-=ucost(e,ty)}
+function aiArmy(){const e=gEmps[1],b=BUD*[.77,1,1.23][diff],c=[0,0,0,0,0,0,0,0];let left=b;const w=[[0,.27],[1,.18],[2,.13],[3,.09],[5,.12],[6,.09],[7,.12]];
+ while(c.reduce((a,x)=>a+x,0)<MAXR){let r=Math.random(),ty=0;for(const [t,p] of w){ty=t;if(r<p)break;r-=p}if(ucost(e,ty)>left){const ch=TYPES.find(t=>ucost(e,t)<=left);if(ch==null)break;ty=ch}c[ty]++;left-=ucost(e,ty)}
  const list=[];c.forEach((n,ty)=>{for(let i=0;i<n;i++)list.push(ty)});const L=layout(list,1);if(Math.random()<.5)L.forEach(u=>{if(u.ty===0&&c[2]===0)u.f=1;u.a=Math.PI});L.push({ty:4,x:W-265,y:450,f:0});return{c:Math.floor(Math.random()*CMD[EMP[e].id].length),l:L}}
 function aiStep(dt){ai.t-=dt;if(ai.t>0||S.over>=0)return;ai.t=[1.4,.9,.6][diff];const P=1,p=S.p[P],id=EMP[p.e].id,mine=S.r.filter(r=>r.o===P&&!r.st),foes=S.r.filter(r=>r.o!==P&&!r.st);if(!foes.length)return;
  if(p.sp<=0&&S.t>10){const cx=foes.reduce((s,r)=>s+r.x,0)/foes.length,cy=foes.reduce((s,r)=>s+r.y,0)/foes.length;const ok=id==='hab'?mine.some(r=>r.hp<r.mh*.6):true;if(ok)act(P,{c:'sp',x:cx,y:cy})}
- const soft=foes.filter(r=>r.ty===1||r.ty===3);
+ const soft=foes.filter(r=>RNG(r.ty)||r.ty===3);
  for(const r of mine){if(r.ord==='move')continue;
   if(r.ty===4){const n=foes.reduce((a,b)=>Math.hypot(b.x-r.x,b.y-r.y)<Math.hypot(a.x-r.x,a.y-r.y)?b:a);if(Math.hypot(n.x-r.x,n.y-r.y)<190&&r.tgt!==n.id)act(P,{c:'at',ids:[r.id],tid:n.id});else if(S.t>ai.go+25&&r.ord!=='charge')act(P,{c:'ch',ids:[r.id]});continue}
-  if(r.ty===2&&S.t>ai.go*.6){const T=(soft.length?soft:foes).reduce((a,b)=>Math.hypot(b.x-r.x,b.y-r.y)<Math.hypot(a.x-r.x,a.y-r.y)?b:a);if(r.tgt!==T.id)act(P,{c:'at',ids:[r.id],tid:T.id})}
-  else if(r.ty===0&&S.t>ai.go&&r.ord!=='charge')act(P,{c:'ch',ids:[r.id]});
-  else if(r.ty===1&&S.t>ai.go+6&&r.ord!=='charge'&&!foes.some(f=>Math.hypot(f.x-r.x,f.y-r.y)<r.rng+60))act(P,{c:'ch',ids:[r.id]})}}
+  if((r.ty===2||r.ty===6)&&S.t>ai.go*.6){const T=(soft.length?soft:foes).reduce((a,b)=>Math.hypot(b.x-r.x,b.y-r.y)<Math.hypot(a.x-r.x,a.y-r.y)?b:a);if(r.tgt!==T.id)act(P,{c:'at',ids:[r.id],tid:T.id})}
+  else if((r.ty===0||r.ty===7)&&S.t>ai.go&&r.ord!=='charge')act(P,{c:'ch',ids:[r.id]});
+  else if(RNG(r.ty)&&S.t>ai.go+(r.ty===5?0:6)&&r.ord!=='charge'&&!foes.some(f=>Math.hypot(f.x-r.x,f.y-r.y)<r.rng+60))act(P,{c:'ch',ids:[r.id]})}}
 
 // ---------- ağ ----------
 function loadPeer(){if(window.Peer)return Promise.resolve();const srcs=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
@@ -534,8 +564,8 @@ function drawReg(r,t,o){const E=EMP[S.p[r.o].e],g=geo(r.ty,r.f),mine=r.o===me,is
  else{const N=g.c*g.r,alive=Math.max(1,Math.ceil(Math.min(N,ROLE[r.ty].N)*r.hp/r.mh));let k=0;
   for(let row=0;row<g.r;row++)for(let c=0;c<g.c;c++){if(k>=alive||k>=ROLE[r.ty].N){k++;continue}k++;
    let x=(g.r-1)*g.dy/2-row*g.dy+(r.mv?Math.sin(t*9+r.id+k)*.8:0),y=(c-(g.c-1)/2)*g.dx;[x,y]=scat(r,g,k,x,y,t);
-   if(r.ty===2){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+1,y+2,10,5,0,0,7);ctx.fill();ctx.fillStyle=r.el?'#e9e1d2':'#6b4426';ctx.beginPath();ctx.ellipse(x,y,10,5,0,0,7);ctx.fill();dot(x+1,y,4.4)}
-   else dot(x,y,r.ty===1?4.2:4.6)}}
+   if(MNT(r.ty)){const ele=r.ty===6&&E.id==='bab',hw=ele?13:r.ty===6?11:10,hh=ele?7:5;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+1,y+2,hw,hh,0,0,7);ctx.fill();ctx.fillStyle=ele?'#8a8a86':r.el?'#e9e1d2':r.ty===6?'#3a2a1e':'#6b4426';ctx.beginPath();ctx.ellipse(x,y,hw,hh,0,0,7);ctx.fill();if(r.ty===6&&!ele){ctx.strokeStyle='#c9ced6';ctx.lineWidth=1.5;ctx.stroke()}dot(x+1,y,r.ty===5?3.8:4.6)}
+   else{dot(x,y,r.ty===1?4.2:4.6);if(r.ty===7){ctx.strokeStyle='#c9ced6';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,5.6,0,7);ctx.stroke()}}}}
  ctx.restore();
  if(!r.st)sancak(E.id,r.x-Math.cos(r.a)*(g.d/2+6),r.y-Math.sin(r.a)*(g.d/2+6)+8,t,r.ty===4?1.6:.9);
  else{ctx.fillStyle='#fff';ctx.fillRect(r.x-2,r.y-30,14,9)}}
@@ -597,7 +627,8 @@ function sfxSpecial(id){const o=S.p.findIndex(p=>EMP[p.e].id===id);if(o>=0)cryFo
  else if(id==='saf'||id==='leh'){SFX.gallop(14);SFX.horn([[392,.25,0],[523,.5,.25]])}
  else if(id==='mem'){for(let i=0;i<14;i++)setTimeout(()=>SFX.arrow(),i*45)}
  else if(id==='hab')SFX.horn([[262,.4,0],[392,.8,.4]],.18);
- else if(id==='rus')SFX.wind()}
+ else if(id==='rus')SFX.wind();
+ else if(id==='krm'){SFX.gallop(16);for(let i=0;i<8;i++)setTimeout(()=>SFX.arrow(),300+i*80)}else if(id==='ven')SFX.horn([[294,.4,0],[440,.8,.4]],.18);else if(id==='mac'){for(let i=0;i<6;i++)SFX.drum(i*.3);SFX.horn([[392,.3,0],[523,.6,.3]])}else if(id==='bab'){for(let i=0;i<6;i++)setTimeout(()=>SFX.cannon(),i*180)}}
 
 // ---------- savaş naraları ----------
 const CRY={osm:{l:'tr-TR',c:['Allah Allah!','Hücum!','Saldırın yiğitlerim!','Dayanın!','Ya Allah!'],r:'Kaçıyorlar!',w:'Yaşasın Padişahım!'},
@@ -605,6 +636,10 @@ const CRY={osm:{l:'tr-TR',c:['Allah Allah!','Hücum!','Saldırın yiğitlerim!',
  mem:{l:'tr-TR',c:['Allahu Ekber!','Saldırın!','Hücum!','Dayanın!'],r:'Kaçıyorlar!',w:'Zafer bizim!'},
  hab:{l:'de-DE',c:['Vorwärts!','Für den Kaiser!','Angriff!','Haltet stand!'],r:'Sie fliehen!',w:'Sieg!'},
  leh:{l:'pl-PL',c:['Naprzód!','Za Króla!','Husaria!','Bij!'],r:'Uciekają!',w:'Zwycięstwo!'},
+ krm:{l:'tr-TR',c:['Allah Allah!','Hücum!','Ur!'],r:'Kaçıyorlar!',w:'Yaşasın Han!'},
+ ven:{l:'it-IT',c:['Avanti!','San Marco!','Viva San Marco!'],r:'Fuggono!',w:'Vittoria!'},
+ mac:{l:'hu-HU',c:['Előre!','Rajta!','Hajrá!'],r:'Futnak!',w:'Győzelem!'},
+ bab:{l:'hi-IN',c:['Allah Allah!','Hücum!','Ya Ali!'],r:'Kaçıyorlar!',w:'Zafer!'},
  rus:{l:'ru-RU',c:['Ура!','Вперёд!','За Царя!','Держись!'],r:'Бегут!',w:'Победа!'}};
 const CRYTR={'Вперёд!':'Vperyod!','За Царя!':'Za Tsarya!','Держись!':'Derzhis!','Ура!':'Ura!','Бегут!':'Begut!','Победа!':'Pobeda!'};
 let VOICES=[],speakT=0;const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=()=>{loadV();for(const k in VCACHE)delete VCACHE[k]}}catch(e){}
@@ -632,7 +667,7 @@ function chant(kind,vol=.6,n=12,delay=0){if(muted||!au())return;const P=CHANT[ki
 function roar(v=.5,len=1.1){chant('yell',v,10);return;if(muted||!au())return;for(let i=0;i<7;i++){const f=85+Math.random()*70,d=Math.random()*.25;const t0=AC.currentTime+d,o=AC.createOscillator(),b1=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*1.25,t0+.25);o.frequency.linearRampToValueAtTime(f*.9,t0+len);
  b1.type='bandpass';b1.frequency.value=480+Math.random()*320;b1.Q.value=2.5;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v*.06,t0+.12);g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(b1);b1.connect(g);g.connect(master);o.start(t0);o.stop(t0+len+.05)}nz(len,900,.8,v*.12,'bandpass')}
 const BUB=[];function bubble(r,txt){if(!r||BUB.length>8)return;BUB.push({x:r.x,y:r.y,txt:CRYTR[txt]||txt,t:0,o:r.o})}
-const CHK={osm:'allah',saf:'allah',mem:'allah',hab:'hurra',leh:'hurra',rus:'ura'};
+const CHK={osm:'allah',saf:'allah',mem:'allah',hab:'hurra',leh:'hurra',rus:'ura',krm:'allah',ven:'hurra',mac:'hurra',bab:'allah'};
 function cryFor(o,kind,r){const id=EMP[S.p[o].e].id,c=CRY[id];const txt=kind==='rout'?c.r:kind==='win'?c.w:pick2(c.c);if(r)bubble(r,txt);const v=o===me?.75:.45,n=o===me?14:10;
  if(kind==='rout')chant('hey',v,n);else if(kind==='win'){chant(CHK[id],v+.1,18);chant(CHK[id],v+.1,18,1.9)}else chant(Math.random()<.65?CHK[id]:'yell',v,n)}
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
@@ -844,13 +879,19 @@ const TOUCHIN=COARSE,TOUCH=LOWGFX;let pitch=.12;
 function makeWeapon(w){if(w&&w.cls==='tf'){const g=new THREE.Group();add(g,BOX,wood,0,-.2,0,.055,.62,.07);add(g,BOX,M(0x4a2e18),0,.12,.02,.07,.22,.1);add(g,CYLL,dmetal,0,-.62,-.02,.016,.95,.016);add(g,BOX,gold,0,-.08,-.035,.03,.05,.02,false);return g}return makeWeapon0(w)}
 const TUFEK={id:900,name:'Tüfek',cls:'tf',st:'xbow',t:'del',dmg:42,spd:.8,reach:80,v:0};
 const CULT={osm:{helm:'turban',trim:0xf4efe4,shield:'round'},saf:{helm:'turban',trim:0xc8102e,shield:'round'},mem:{helm:'turban',trim:0xf6f1e6,shield:'round'},
- hab:{helm:'nasal',trim:0xf2c200,shield:'kite'},leh:{helm:'fur',trim:0xb3202a,shield:'round'},rus:{helm:'fur',trim:0xf0c75e,shield:'round'}};
+ hab:{helm:'nasal',trim:0xf2c200,shield:'kite'},leh:{helm:'fur',trim:0xb3202a,shield:'round'},rus:{helm:'fur',trim:0xf0c75e,shield:'round'},
+ krm:{helm:'fur',trim:0xf2d04a,shield:'round'},ven:{helm:'nasal',trim:0xe8c45a,shield:'kite'},mac:{helm:'fur',trim:0x3f7a2e,shield:'kite'},bab:{helm:'turban',trim:0xe8c45a,shield:'round'}};
 const ARM={osm:{inf:'Mızrak',rng:'tf',cav:'Şamşir',cmd:'Pala'},saf:{inf:'Kanatlı Mızrak',rng:'tf',cav:'Şamşir',cmd:'Şamşir'},mem:{inf:'Mızrak',rng:'Kompozit Yay',cav:'Pala',cmd:'Pala'},
- hab:{inf:'Pika',rng:'tf',cav:'Şövalye Kılıcı',cmd:'Uzun Kılıç'},leh:{inf:'Mızrak',rng:'tf',cav:'Süvari Kargısı',cmd:'Süvari Kılıcı'},rus:{inf:'Teber',rng:'tf',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'}};
+ hab:{inf:'Pika',rng:'tf',cav:'Şövalye Kılıcı',cmd:'Uzun Kılıç'},leh:{inf:'Mızrak',rng:'tf',cav:'Süvari Kargısı',cmd:'Süvari Kılıcı'},rus:{inf:'Teber',rng:'tf',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},
+ krm:{inf:'Kısa Mızrak',rng:'Tatar Yayı',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},ven:{inf:'Partizan',rng:'tf',cav:'Şövalye Kılıcı',cmd:'Silahşor Kılıcı'},mac:{inf:'Mızrak',rng:'tf',cav:'Süvari Kılıcı',cmd:'Süvari Kılıcı'},bab:{inf:'Şamşir',rng:'tf',cav:'Kargı',cmd:'Şamşir'}};
+const HEAVY={osm:'Teber',saf:'Teber',mem:'Gürz',hab:'Büyük Kılıç',leh:'Kanatlı Gürz',rus:'Teber',krm:'Topuz',ven:'Teber',mac:'Uzun Kılıç',bab:'Ağır Pala'};
 function kitFor(o,ty,el,hero){const id=EMP[S.p[o].e].id,A=ARM[id],C=CULT[id];
  if(ty===0){const main=WN(A.inf);return{cult:id,role:'inf',tier:3,main,side:null,shield:twoHand(main)?'none':C.shield}}
  if(ty===1){const side=A.rng==='tf'?TUFEK:WN(A.rng);return{cult:id,role:'arch',tier:2,main:WN('Hançer'),side,shield:'none'}}
  if(ty===2||ty===4){const main=WN(el?'Şövalye Mızrağı':hero?A.cmd:A.cav);return{cult:id,role:'cav',tier:hero||el?4:3,main,side:main.cls==='kar'?WN('Süvari Kılıcı'):null,shield:twoHand(main)?'none':C.shield,hero}}
+ if(ty===5){const side=BOWH.has(id)?WN(id==='krm'?'Tatar Yayı':'Kompozit Yay'):TUFEK;return{cult:id,role:'arch',tier:2,main:WN(A.cav),side,shield:'none',mounted:true}}
+ if(ty===6){const main=WN(id==='bab'?'Şamşir':'Ağır Kargı');return{cult:id,role:'cav',tier:4,main,side:main.cls==='kar'?WN('Şövalye Kılıcı'):null,shield:id==='bab'?'round':'none'}}
+ if(ty===7){const main=WN(HEAVY[id]);return{cult:id,role:'inf',tier:4,main,side:null,shield:twoHand(main)?'none':C.shield==='round'?'tower':C.shield,heavy:true}}
  return{cult:id,role:'inf',tier:2,main:WN('Topuz'),side:null,shield:'none'}}
 const hexN=h=>parseInt(h.slice(1),16);
 const SPHD=new THREE.SphereGeometry(1,20,14),CYLD=new THREE.CylinderGeometry(1,1,1,14);
@@ -1019,7 +1060,19 @@ function hatFor(head,id,kit){const hero=kit.hero,tier=kit.tier,steel=M(0xa8aeb6,
  else if(id==='mem'){for(let k=0;k<3;k++){const t=add(head,TOR(.135-k*.012,.05),white,0,.17+k*.055,0,1);t.rotation.x=Math.PI/2;t.rotation.z=k*.3}add(head,SPHD,white,0,.29,0,.11,.08,.11);add(head,SPHD,M(0x9a1a1a),0,.34,0,.05,.04,.05,false)}
  else if(id==='hab'){add(head,SPHD,steel,0,.2,0,.142,.12,.152);const br=add(head,TOR(.16,.024),steel,0,.13,0,1);br.rotation.x=Math.PI/2;br.scale.set(1,1.3,1);add(head,BOX,steel,0,.32,0,.014,.1,.27);if(tier>=3)add(head,SPHD,M(0xf2c200),0,.36,.1,.03,.05,.03,false)}
  else if(id==='leh'){add(head,T2(.136,.142,.14,20),M(0x4a3020,{roughness:1}),0,.2,0,1);add(head,SPHD,M(0xb3202a,{roughness:.8}),0,.28,0,.12,.08,.12);add(head,SPHD,gl,0,.27,-.14,.025,.025,.015,false);const f=add(head,CYLD,M(0xf4f0e8),.02,.4,-.1,.01,.26,.01);f.rotation.x=-.3}
+ else if(id==='krm'){add(head,T2(.13,.14,.12,20),M(0x5a4030,{roughness:1}),0,.2,0,1);add(head,SPHD,M(0x2f7fb8,{roughness:.8}),0,.27,0,.12,.1,.12)}
+ else if(id==='ven'){add(head,SPHD,steel,0,.2,0,.142,.12,.152);const br=add(head,TOR(.16,.024),steel,0,.13,0,1);br.rotation.x=Math.PI/2;br.scale.set(1,1.3,1);const f=add(head,CYLD,M(0x8b1a2b),0,.36,.05,.03,.16,.03);f.rotation.x=.4}
+ else if(id==='mac'){add(head,T2(.136,.142,.14,20),M(0x2a1a10,{roughness:1}),0,.2,0,1);add(head,SPHD,M(0x3f7a2e,{roughness:.8}),0,.28,0,.12,.08,.12);const f=add(head,CYLD,M(0x111111),.02,.4,-.1,.012,.26,.012);f.rotation.x=-.3}
+ else if(id==='bab'){for(let k=0;k<3;k++){const t=add(head,TOR(.13-k*.01,.048),M(k%2?0xe8c45a:0xf1ece0),0,.17+k*.05,0,1);t.rotation.x=Math.PI/2}add(head,SPHD,white,0,.29,0,.11,.08,.11);add(head,SPHD,gl,0,.26,-.14,.03,.03,.015,false)}
  else{add(head,T2(.1,.13,.2,20),M(0xb3202a,{roughness:.8}),0,.27,0,1);add(head,T2(.15,.15,.08,20),M(0x3a2414,{roughness:1}),0,.18,0,1);add(head,SPHD,M(0x3a2414),0,.38,0,.03)}}
+function makeElephant(team){const g=new THREE.Group(),hb=new THREE.Group();g.add(hb);const sk=M(0x8a8680,{roughness:.95}),dk=M(0x6e6a64,{roughness:1}),tc=TEAMC[team];
+ add(hb,SPHD,sk,0,2.05,0,.95,1.0,1.5);add(hb,SPHD,sk,0,2.2,-.9,.85,.9,.8);const head=new THREE.Group();head.position.set(0,2.55,-1.7);hb.add(head);add(head,SPHD,sk,0,0,0,.6,.62,.55);
+ for(const s of[-1,1]){const e=add(head,SPHD,dk,s*.55,.05,.15,.05,.5,.42);e.rotation.y=s*.3;add(head,CONE,M(0xf2ece0),s*.25,-.42,-.38,.06,.55,.06).rotation.x=-2.2;add(head,SPHD,M(0x111111),s*.38,.12,-.38,.04)}
+ let tp=head;const trunk=[];for(let k=0;k<5;k++){const t=new THREE.Group();t.position.set(0,k?-.32:-.3,k?-.03:-.45);tp.add(t);add(t,CYLD,sk,0,-.16,0,.15-k*.018,.34,.15-k*.018);trunk.push(t);tp=t}
+ add(hb,BOX,M(tc.tab,{roughness:.8}),0,3.0,.1,1.5,.08,1.6);add(hb,BOX,M(0xd9b24a,{metalness:.8,roughness:.3}),0,3.05,.1,1.55,.04,.08);const hw=add(hb,BOX,M(0x7a5232),0,3.35,.15,1.0,.55,1.0);add(hb,BOX,M(tc.tab),0,3.68,.15,1.1,.1,1.1);
+ const legs=[];for(const [x,z,f] of [[-.55,-.95,1],[.55,-.95,1],[-.55,.9,0],[.55,.9,0]]){const hip=new THREE.Group();hip.position.set(x,1.6,z);hb.add(hip);add(hip,CYLD,sk,0,-.45,0,.3,.9,.3);const knee=new THREE.Group();knee.position.y=-.9;hip.add(knee);add(knee,CYLD,sk,0,-.32,0,.28,.66,.28);add(knee,CYLD,M(0xd8d0c0),0,-.64,0,.3,.06,.3);legs.push({hip,knee,front:f})}
+ const tail=new THREE.Group();tail.position.set(0,2.4,1.45);hb.add(tail);add(tail,CYLD,dk,0,-.4,0,.04,.8,.04);bakeRig(g);const meshes=[];g.traverse(o=>{if(o.isMesh){o.castShadow=false;meshes.push(o)}});
+ return{g,hb,legs,head,tail,tsegs:[],mane:null,barrel:new THREE.Object3D(),trunk,ele:true,meshes}}
 function makeSoldierD(team,kit){const tc=TEAMC[team],C=CULT[kit.cult],light=kit.role==='arch'||kit.tier<=1,id=kit.cult;
  const coat=M(tc.tab,{roughness:.82}),trim=M(C.trim,{roughness:.7}),hairC=pick([0x1a1008,0x24160c,0x3a2414,0x4a2e18,0x5a3a1a]),hair=M(hairC,{roughness:.9});
  const shirt=M(pick([0xe8e0cc,0xd8ccb0,0xf0ead8]),{roughness:.9}),pantsC=id==='osm'||id==='saf'||id==='mem'?pick([0x2a3a5a,0x3a2a24,0x4a3a2a]):light?0x5a4a32:0x34302c;
@@ -1027,7 +1080,7 @@ function makeSoldierD(team,kit){const tc=TEAMC[team],C=CULT[kit.cult],light=kit.
  const rig=makePerson({skin:pick(SKC),top:shirt,coat,coatSleeves:true,pants:M(pantsC,{roughness:.85}),boots:M(id==='osm'||id==='saf'?0x7a2a18:0x2a1a10,{roughness:.55}),belt:trim,mustache:must?hair:false,beardMat:beard?hair:null,hairShort:hair,brow:hair,eye:M(pick([0x3a2414,0x2a1a10,0x4a5a3a,0x3a4a6a]))});
  const torso=rig.torso,r=rig;r.team=team;
  add(torso,T2(.24,.215,.08,20),trim,0,.08,0,1);add(torso,BOX,trim,0,.02,-.2,.08,.18,.02);
- if(kit.tier>=3&&!light&&(id==='hab'||id==='leh'||id==='rus'&&kit.role==='cav')){const am=M(kit.tier>=4?0xb0b6be:0x80868e,{metalness:.85,roughness:.3});add(torso,T2(.245,.215,.34,20),am,0,.42,0,1);for(const s of[-1,1])add(torso,SPHD,am,s*.25,.56,0,.1,.075,.1)}
+ if(kit.tier>=3&&!light&&(id==='hab'||id==='leh'||id==='ven'||id==='mac'||kit.heavy||kit.tier>=4||id==='rus'&&kit.role==='cav')){const am=M(kit.tier>=4?0xb0b6be:0x80868e,{metalness:.85,roughness:.3});add(torso,T2(.245,.215,.34,20),am,0,.42,0,1);for(const s of[-1,1])add(torso,SPHD,am,s*.25,.56,0,.1,.075,.1)}
  if(kit.hero){const cape=add(torso,BOX,M(tc.tab,{side:THREE.DoubleSide,roughness:.8}),0,.05,.25,.5,1.05,.02);cape.rotation.x=.12;cape.userData.keep=true;r.cape=cape;add(torso,SPHD,gold,0,.6,-.2,.04)}
  hatFor(rig.head,id,kit);
  const R=r.arms[1].hand,L=r.arms[0].hand;r.main=makeWeapon(kit.main);r.main.rotation.x=-1.1;R.add(r.main);
@@ -1048,7 +1101,7 @@ function poseUnitD(u,dt,TT){const r=u.rig,w8=Math.min(1,dt*12),sp=Math.hypot(u.v
   else{armPose(r,1,u.rout?0:.45+Math.sin(u.walkPh)*.15*Math.min(1,amt),0,.1,.8,w8);r.main.rotation.x=-1.1}}
  shieldArm(u,w8)}
 function blinkOnly(r){if(r.lids&&r.lids.length){const t=performance.now()/1000,bl=((t+r.root.id*1.37)%3.7)<.13;r.lids.forEach(l=>{l.scale.y=bl?.034:.006;l.position.y=bl?.134:.15})}}
-function horseAnimD(h,dt,TT){const sp=Math.abs(h.speed),gait=sp>9?'gallop':sp>5.5?'canter':sp>2.8?'trot':'walk',amp=Math.min(1,sp/2.2);h.phase+=dt*(gait==='gallop'?9.5:gait==='canter'?7.5:gait==='trot'?6:1.6+sp*.9);
+function horseAnimD(h,dt,TT){if(h.m.ele){const sp=Math.abs(h.speed);h.phase+=dt*(1.2+sp*.7);h.m.g.position.set(h.x,h.wade||0,h.z);h.m.g.rotation.y=h.face;const amp=Math.min(1,sp/2);h.m.legs.forEach((L,i)=>{const ph=h.phase+[.25,.75,0,.5][i]*6.28;L.hip.rotation.x=Math.sin(ph)*.35*amp;L.knee.rotation.x=(L.front?-.5:.4)*Math.max(0,Math.cos(ph))*amp});h.m.trunk.forEach((t,k)=>{t.rotation.x=.12+Math.sin(TT*1.5+k*.6)*.08;t.rotation.z=Math.sin(TT*1.1+k*.5)*.1});h.m.hb.position.y=Math.abs(Math.sin(h.phase))*.05*amp;return}const sp=Math.abs(h.speed),gait=sp>9?'gallop':sp>5.5?'canter':sp>2.8?'trot':'walk',amp=Math.min(1,sp/2.2);h.phase+=dt*(gait==='gallop'?9.5:gait==='canter'?7.5:gait==='trot'?6:1.6+sp*.9);
  h.m.g.position.set(h.x,h.wade||0,h.z);h.m.g.rotation.y=h.face;animHorse(h.m.legs,h.m.mane,h.m.tail,h.m.tsegs,h.m.barrel,h.phase,gait,amp,false,TT,sp);
  h.m.hb.position.y=(gait==='gallop'?Math.abs(Math.sin(h.phase))*.14:gait==='canter'?Math.abs(Math.sin(h.phase))*.1:gait==='trot'?Math.abs(Math.sin(h.phase*2))*.06:0)*amp;h.m.hb.rotation.x=gait==='gallop'?Math.sin(h.phase)*.05:0;h.m.head.rotation.x=(gait==='gallop'?Math.sin(h.phase+1)*.12:Math.sin(h.phase*2)*.04*amp)}
 
@@ -1112,7 +1165,7 @@ function flagFor(r){let f=FLAGS.get(r.id);if(f)return f;const E=EMP[S.p[r.o].e],
 const SOL=new Map(),CORPSE=[];let budget=0;
 const face3=a=>Math.atan2(-Math.cos(a),-Math.sin(a));
 function mkSoldier(o,ty,el,hero){const kit=kitFor(o,ty,el,hero),rig=makeSoldierD(o,kit);scene.add(rig.root);const u={rig,kit,team:o,x:0,y:0,z:0,vx:0,vz:0,vy:0,face:0,phase:Math.random()*9,walkPh:0,atk:null,blk:false,blkT:0,flinch:0,stag:0,rout:false,wp:kit.role==='arch'?'side':'main',draw:0,reload:0,throwT:0,shootT:Math.random()*3,aiming:false,isPlayer:false,cd:.5+Math.random()*1.5,skill:.5};
- showWeapon(u);if(ty===2||ty===4){const hm=makeHorseD(o,pick([0x6b3a1e,0x3a2416,0x8a6a4a,0xd8d0c0,0x1a1412,0x9a5a2a,0x5a4030]));scene.add(hm.g);u.mount={m:hm,x:0,z:0,face:0,speed:0,phase:Math.random()*6};hm.hb.add(rig.root);rig.root.position.set(0,1.12,.05);rig.root.rotation.set(0,0,0);rig.legs.forEach((l,i)=>{l.hip.rotation.set(1.3,0,(i?1:-1)*.45);l.knee.rotation.x=-1.4})}return u}
+ showWeapon(u);if(MNT(ty)){const ele=ty===6&&EMP[S.p[o].e].id==='bab',hm=ele?makeElephant(o):makeHorseD(o,pick([0x6b3a1e,0x3a2416,0x8a6a4a,0xd8d0c0,0x1a1412,0x9a5a2a,0x5a4030]));scene.add(hm.g);u.mount={m:hm,x:0,z:0,face:0,speed:0,phase:Math.random()*6};hm.hb.add(rig.root);rig.root.position.set(0,hm.ele?2.65:1.12,hm.ele?.15:.05);rig.root.rotation.set(0,0,0);rig.legs.forEach((l,i)=>{l.hip.rotation.set(1.3,0,(i?1:-1)*.45);l.knee.rotation.x=-1.4})}return u}
 function horseAnim(h,dt){return horseAnimD(h,dt,perfT);const sp=Math.abs(h.speed);h.phase+=dt*(sp>9?9.5:sp>4.5?6:2+sp*.7);h.m.g.position.set(h.x,0,h.z);h.m.g.rotation.y=h.face;const gal=sp>9,trot=sp>4.5&&!gal,amp=Math.min(1,sp/3),offs=gal?[.4,.5,0,.1]:trot?[0,.5,.5,0]:[.25,.75,0,.5];
  h.m.legs.forEach((L,i)=>{const ph=h.phase+offs[i]*6.28,lift=Math.max(0,Math.cos(ph));L.hip.rotation.x=Math.sin(ph)*(gal?.8:trot?.55:.4)*amp;L.knee.rotation.x=(L.front?-1.25:.75)*lift*lift*amp});
  h.m.hb.position.y=(gal?Math.abs(Math.sin(h.phase))*.14:trot?Math.abs(Math.sin(h.phase*2))*.06:0)*amp;h.m.head.rotation.x=.9+(gal?Math.sin(h.phase+1)*.16:Math.sin(h.phase*2)*.05*amp);h.m.tail.rotation.x=-.4-Math.min(.8,sp*.05)}
@@ -1132,7 +1185,7 @@ function gunFor(r){let g=GUNS.get(r.id);if(g)return g;g=new THREE.Group();const 
  scene.add(g);GUNS.set(r.id,g);return g}
 // --- player ---
 let P=null,PRID=0,follow=false,fmode=0,yaw=0,keys={},mouseR=false,joy={x:0,y:0,id:null,ox:0,oy:0},look={id:null,x:0,y:0},sprint=false,sendT=0,lastSent=null,hitCd=0;
-function makePlayer(r){if(P){scene.remove(P.rig.root);if(P.mount)scene.remove(P.mount.m.g)}P=mkSoldier(r.o,r.ty===3?0:r.ty,0,true);P.isPlayer=true;P.x=r.x/10;P.z=r.y/10;P.face=face3(r.a);yaw=P.face;if(P.mount){P.mount.x=P.x;P.mount.z=P.z;P.mount.face=P.face}}
+function makePlayer(r){if(P){scene.remove(P.rig.root);if(P.mount)scene.remove(P.mount.m.g)}P=mkSoldier(r.o,r.ty===3?0:r.ty,0,r.ty!==6&&r.ty!==5);P.isPlayer=true;P.x=r.x/10;P.z=r.y/10;P.face=face3(r.a);yaw=P.face;if(P.mount){P.mount.x=P.x;P.mount.z=P.z;P.mount.face=P.face}}
 function playerStep(dt){const r=S.r.find(x=>x.id===PRID);let ix=0,iz=0;if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;ix+=joy.x;iz+=joy.y;
  const l=Math.hypot(ix,iz);let mx=0,mz=0;if(l>.08){if(l>1){ix/=l;iz/=l}const cy=Math.cos(yaw),sy=Math.sin(yaw);mx=ix*cy+iz*sy;mz=-ix*sy+iz*cy}
  const run=sprint||keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.92,mounted=!!P.mount,slow=(inRiver(P.x*10,P.z*10)?.55:1)*(S.p[me].slow>0?.6:1)*(S.p[me].buff>0?1.3:1);
@@ -1165,26 +1218,26 @@ function frame(t,dt){perfT=t;if(!S)return;const R=S.r;let me3=S.r.find(x=>x.id==
  const byId=new Map(R.map(r=>[r.id,r]));
  for(const r of R){const sl=slotsOf(r),E=EMP[S.p[r.o].e],fa=face3(r.a),moving=r.mv,fight=(r.ch||0)>.3&&!r.st;
   // nearest enemy regiment direction (for facing in fights)
-  let ne=null,nd=1e9;if(fight||r.ty===1)for(const e of R){if(e.o===r.o||e.dead)continue;const d=Math.hypot(e.x-r.x,e.y-r.y);if(d<nd){nd=d;ne=e}}
+  let ne=null,nd=1e9;if(fight||RNG(r.ty))for(const e of R){if(e.o===r.o||e.dead)continue;const d=Math.hypot(e.x-r.x,e.y-r.y);if(d<nd){nd=d;ne=e}}
   if(r.ty===3){const g=gunFor(r),s0=sl[0];g.position.set(s0.x,0,s0.z);g.rotation.y=-r.a}
-  const fl=flagFor(r),gg=geo(r.ty,r.f),bx=(r.x-Math.cos(r.a)*(gg.d/2+8))/10,bz=(r.y-Math.sin(r.a)*(gg.d/2+8))/10;fl.g.position.set(bx,r.ty===2||r.ty===4?1:0,bz);fl.g.visible=!r.st;fl.g.rotation.y=-(r.a+Math.PI);fl.pl.rotation.y=Math.sin(t*2+r.id)*.25;
+  const fl=flagFor(r),gg=geo(r.ty,r.f),bx=(r.x-Math.cos(r.a)*(gg.d/2+8))/10,bz=(r.y-Math.sin(r.a)*(gg.d/2+8))/10;fl.g.position.set(bx,MNT(r.ty)?1:0,bz);fl.g.visible=!r.st;fl.g.rotation.y=-(r.a+Math.PI);fl.pl.rotation.y=Math.sin(t*2+r.id)*.25;
   if(r.ty===4){const st=STARS[r.o];st.visible=true;st.position.set(r.x/10,6.5,r.y/10)}
   for(const q of sl){if(q.kind==='gun')continue;const key=r.id+':'+q.k;seen.add(key);let s=SOL.get(key);const d=Math.hypot(q.x-cx,q.z-cz);
    if(!s&&d<Rc&&budget>0){budget--;const u=mkSoldier(r.o,r.ty,r.el,q.kind==='cmd');u.x=q.x;u.z=q.z;u.face=fa;if(u.mount){u.mount.x=q.x;u.mount.z=q.z;u.mount.face=fa}s={u,rid:r.id,key};SOL.set(key,s)}
-   if(s){const u=s.u;s.rid=r.id;s.last=q;const mounted=!!u.mount,mx=mounted?u.mount:u,max=(mounted?(r.ty===4||moving?11:4):(moving?5.5:3.5))*dt*(r.st?1.3:1),dx=q.x-mx.x,dz=q.z-mx.z,dl=Math.hypot(dx,dz);
+   if(s){const u=s.u;s.rid=r.id;s.last=q;const mounted=!!u.mount,mx=mounted?u.mount:u,max=(mounted?(r.ty===6&&EMP[S.p[r.o].e].id==='bab'?(moving?6:3):r.ty===4||moving?11:4):(moving?5.5:3.5))*dt*(r.st?1.3:1),dx=q.x-mx.x,dz=q.z-mx.z,dl=Math.hypot(dx,dz);
     const st=dl>max?max/dl:1;const nvx=dx*st/dt,nvz=dz*st/dt;mx.x+=dx*st;mx.z+=dz*st;{const px=mx.x-P.x,pz=mx.z-P.z,pd=Math.hypot(px,pz),mm=mounted||P.mount?1.6:.85;if(pd<mm&&pd>1e-4){mx.x=P.x+px/pd*mm;mx.z=P.z+pz/pd*mm}}u.vx=nvx;u.vz=nvz;u.rout=!!r.st;
     let want=fa;if(r.st&&dl>.05)want=Math.atan2(-dx,-dz);else if(fight&&ne)want=Math.atan2(-(ne.x/10-mx.x),-(ne.y/10-mx.z))+rnd(-.02,.02);else if(dl>.4)want=Math.atan2(-dx,-dz);
     if(mounted){const h=u.mount;h.speed=Math.hypot(nvx,nvz);h.face+=angDiff(want,h.face)*Math.min(1,dt*5);u.face=h.face;u.x=h.x;u.z=h.z}else u.face+=angDiff(want,u.face)*Math.min(1,dt*7);
     // behaviour
     const w=curW(u);u.flinch=Math.max(0,u.flinch-dt);
-    if(r.ty===1){const aim=!moving&&!fight&&ne&&nd<=r.rng+20;if(fight&&u.wp!=='main'){u.wp='main';showWeapon(u)}else if(!fight&&u.wp!=='side'){u.wp='side';showWeapon(u)}u.aiming=aim;u.shootT-=dt;if(aim&&u.shootT<=0){u.shootT=rnd(1.5,3);u.reload=1.2}u.reload=Math.max(0,u.reload-dt);if(w.st==='bow')u.draw=0}
+    if(RNG(r.ty)){const aim=!moving&&!fight&&ne&&nd<=r.rng+20;if(fight&&u.wp!=='main'){u.wp='main';showWeapon(u)}else if(!fight&&u.wp!=='side'){u.wp='side';showWeapon(u)}u.aiming=aim;u.shootT-=dt;if(aim&&u.shootT<=0){u.shootT=rnd(1.5,3);u.reload=1.2}u.reload=Math.max(0,u.reload-dt);if(w.st==='bow')u.draw=0}
     if(fight&&!isRanged(curW(u))){u.cd-=dt;if(!u.atk&&u.cd<=0&&!u.blk){const pole=w.st==='pole'||w.st==='pole1';u.atk={dir:mounted?pick(['sag','sol']):pole?'batir':pick(['sag','sol','ust','batir']),t:0,hit:true,tm:timing(w),w};u.cd=rnd(.7,1.9)}if(!u.atk&&Math.random()<dt*.4){u.blk=true;u.blkT=rnd(.4,.8)}}
     if(u.blkT>0){u.blkT-=dt;if(u.blkT<=0)u.blk=false}
     if(u.atk){u.atk.t+=dt;const tm=u.atk.tm;if(u.atk.t>=tm.wind+tm.strike+tm.recover)u.atk=null}
     const vis=d<Rv&&visN<VCAP&&Math.hypot(u.x-camera.position.x,u.z-camera.position.z)>1.5;if(vis)visN++;u.rig.root.visible=vis;if(mounted)u.mount.m.g.visible=vis;
     if(vis){ao(u.x,u.z,mounted?1.3:.9,mounted?2.8:.9,mounted?u.mount.face:u.face);if(mounted){horseAnim(u.mount,dt);u.rig.root.rotation.y=0;poseRider(u,dt);blinkOnly(u.rig)}else{u.rig.root.position.set(u.x,u.wade||0,u.z);u.rig.root.rotation.y=u.face;poseUnitD(u,dt,t)}}
     else drawImp(u.x,u.z,u.face,E,mounted)}
-   else{drawImp(q.x,q.z,fa,E,r.ty===2||r.ty===4)}}}
+   else{drawImp(q.x,q.z,fa,E,MNT(r.ty))}}}
  function drawImp(x,z,f,E,horse){if(imN>=CAPI)return;dmy.position.set(x,horse?.95:0,z);dmy.rotation.set(0,f,0);dmy.scale.set(1,1,1);dmy.updateMatrix();imB.setMatrixAt(imN,dmy.matrix);imH.setMatrixAt(imN,dmy.matrix);imB.setColorAt(imN,tmpC.set(E.c).convertSRGBToLinear());imN++;
   if(horse){dmy.position.y=0;dmy.updateMatrix();imHo.setMatrixAt(hoN++,dmy.matrix)}}
  for(const c of CORPSE)ao(c.u.x,c.u.z,1.1,1.8,c.u.face);aoM.count=aoN;aoM.instanceMatrix.needsUpdate=true;
@@ -1296,21 +1349,21 @@ addEventListener('resize',()=>setTimeout(fit,100));
 const GN=['Hepsi','Piyade','Menzilli','Süvari','Top','Komutan'],GK=['Q','1','2','3','4','5'];
 function buildGroups(){$('groups').innerHTML=GN.map((n,i)=>`<button class="cb" data-g="${i}"><span class="n">${n}</span><span class="k" data-c="${i}">${GK[i]}</span></button>`).join('');
  $('groups').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>selGroup(+b.dataset.g))}
-function selGroup(g){sel=new Set(S.r.filter(r=>r.o===me&&!r.st&&(g===0?r.ty!==4:r.ty===g-1)).map(r=>r.id));syncGroups()}
+function selGroup(g){sel=new Set(S.r.filter(r=>r.o===me&&!r.st&&(g===0?r.ty!==4:G2T[g].includes(r.ty))).map(r=>r.id));syncGroups()}
 function syncGroups(){}
 document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>order(b.dataset.o));
 function order(o){if(!sel.size)return;const ids=[...sel];if(o==='ch'){const fr=S.r.find(r=>sel.has(r.id));cryFor(me,'atk',fr);roar(.6,1.2);SFX.horn([[294,.2,0],[392,.5,.2]],.13);SFX.gallop(4)}else SFX.click();if(o==='ch')send({c:'ch',ids});else if(o==='st')send({c:'st',ids});else send({c:'fm',ids,f:o==='f1'?1:0});if(o==='ch'||o==='st')for(const id of ids)marks.delete(id)}
 $('bSp').onclick=()=>spPress();
-function spPress(){const p=S.p[me];if(p.sp>0)return;if(EMP[p.e].id==='mem'){aim=!aim;$('hint').textContent=aim?'Ok yağdırmak istediğin yere dokun.':'';$('hint').style.opacity=aim?1:0;}else send({c:'sp'})}
+function spPress(){const p=S.p[me];if(p.sp>0)return;if(EMP[p.e].id==='mem'||EMP[p.e].id==='bab'){aim=!aim;$('hint').textContent=aim?(EMP[p.e].id==='bab'?'Top yağdırmak istediğin yere dokun.':'Ok yağdırmak istediğin yere dokun.'):'';$('hint').style.opacity=aim?1:0;}else send({c:'sp'})}
 addEventListener('keydown',e=>{if(w3on||e.target.tagName==='INPUT'||!$('game').classList.contains('on'))return;const k=e.key.toLowerCase();
  if(phase==='deploy'){if(k==='h')document.querySelector('[data-df="0"]').click();else if(k==='b')document.querySelector('[data-df="1"]').click();else if(k==='enter')$('bReady').click();return}
  if(phase!=='battle')return;
  if(k==='q')selGroup(0);else if(k>='1'&&k<='5')selGroup(+k);else if(k==='f')order('ch');else if(k==='g')order('st');else if(k==='h')order('f0');else if(k==='b')order('f1');else if(k===' '){e.preventDefault();spPress()}else if(k==='escape'){sel=new Set();aim=false}});
 let hudT=0;function hud(){sfxTick();if(phase==='battle'){const sum=o=>S.r.filter(r=>r.o===o&&!r.st).reduce((s,r)=>s+r.hp,0);
   $('hpMe').firstChild.style.width=Math.min(100,100*sum(me)/(S.tot[me]||1))+'%';$('hpFoe').firstChild.style.width=Math.min(100,100*sum(1-me)/(S.tot[1-me]||1))+'%';
-  const n=[0,1,2,3,4,5].map(g=>S.r.filter(r=>r.o===me&&!r.st&&(g===0?r.ty!==4:r.ty===g-1)).length);
+  const n=[0,1,2,3,4,5].map(g=>S.r.filter(r=>r.o===me&&!r.st&&(g===0?r.ty!==4:G2T[g].includes(r.ty))).length);
   document.querySelectorAll('#groups [data-g]').forEach(b=>{const g=+b.dataset.g;b.querySelector('.k').textContent=GK[g]+' · '+n[g];b.classList.toggle('no',!n[g]);
-   const ids=S.r.filter(r=>r.o===me&&!r.st&&(g===0?r.ty!==4:r.ty===g-1)).map(r=>r.id);b.classList.toggle('on',ids.length>0&&ids.every(i=>sel.has(i))&&(g===0||sel.size===ids.length))});
+   const ids=S.r.filter(r=>r.o===me&&!r.st&&(g===0?r.ty!==4:G2T[g].includes(r.ty))).map(r=>r.id);b.classList.toggle('on',ids.length>0&&ids.every(i=>sel.has(i))&&(g===0||sel.size===ids.length))});
   const p=S.p[me],E=EMP[p.e];$('spR').textContent=p.sp>0?Math.ceil(p.sp)+' sn':aim?'Hedef seç':'Hazır! (Boşluk)';$('spCd').style.height=100*Math.min(1,p.sp/E.cd)+'%';$('bSp').classList.toggle('no',p.sp>0);
   const one=sel.size===1&&S.r.find(r=>sel.has(r.id));$('mid').textContent=one&&one.ty===4?cmdOf(me).ad:sel.size?sel.size+' birlik seçili':'Birlik seç';
   [0,1].forEach(o=>{if(S.p[o].cl&&!S.p[o].clShown){S.p[o].clShown=1;setTimeout(()=>{cryT=2.4;cryFor(1-o,'atk',S.r.find(r=>r.o===1-o&&!r.st))},1300);SFX.horn([[196,.6,0],[147,1.4,.6]],.2);banner(cmdOf(o).ad+' düştü!',3000,o===me?'ORDUN SARSILDI':'DÜŞMAN SARSILDI')}})}
