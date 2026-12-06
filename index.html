@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<meta name="build" content="b20261206a">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1b0e12">
@@ -344,7 +346,7 @@ let cnt=[4,3,2,1,0,1,0,1],D=null,sel=new Set(),marks=new Map(),aim=false,myArmy=
 function show(id){for(const s of document.querySelectorAll('.scr,#game'))s.classList.toggle('on',s.id===id)}
 function flagCss(e){const f={osm:'linear-gradient(#c8102e,#c8102e)',saf:'linear-gradient(#1f7a4a,#1f7a4a)',mem:'linear-gradient(#d9a400 0 40%,#7a1f1f 40% 60%,#d9a400 60%)',hab:'linear-gradient(#2a2a2a 50%,#f2c200 50%)',leh:'linear-gradient(#f4f1ea 50%,#c8102e 50%)',rus:'linear-gradient(#fff 33%,#2e4f9e 33% 66%,#c8102e 66%)',krm:'linear-gradient(#2f7fb8,#2f7fb8)',ven:'linear-gradient(#8b1a2b,#8b1a2b)',mac:'repeating-linear-gradient(#c8102e 0 3px,#f4efe4 3px 6px)',bab:'linear-gradient(#0f6b6b,#0f6b6b)'};return f[EMP[e].id]}
 function renderPick(){
- $('empGrid').innerHTML=EMP.map((e,i)=>`<button class="emp${i===myEmp?' sel':''}" data-e="${i}"><h3><span class="flag" style="background:${flagCss(i)}"></span>${e.ad}</h3><div class="y">${e.yil}</div><p><b>${e.sp}:</b> ${e.spd}</p><p><b>Üstünlük:</b> ${e.bonus}</p><p style="opacity:.8">${e.u.join(' · ')}</p></button>`).join('');
+ $('empGrid').innerHTML=EMP.map((e,i)=>`<button class="emp${i===myEmp?' sel':''}" data-e="${i}"><h3><span class="flag" style="background:${flagCss(i)}"></span>${e.ad}</h3><div class="y">${e.yil}</div><p><b>${e.sp}:</b> ${e.spd}</p><p><b>Üstünlük:</b> ${e.bonus}</p><p style="opacity:.8">${e.u.filter(Boolean).join(' · ')}</p></button>`).join('');
  $('empFact').textContent=myEmp<0?'Bir imparatorluk seç; her birinin askerleri, özel gücü ve tarihi farklı.':'Biliyor muydun? '+EMP[myEmp].bil;
  $('bGo').disabled=myEmp<0;$('bGo').textContent=mode==='host'?'Oda kur':mode==='guest'?'Odaya katıl':'Devam';}
 $('empGrid').addEventListener('click',ev=>{const b=ev.target.closest('.emp');if(!b)return;myEmp=+b.dataset.e;renderPick()});
@@ -1397,5 +1399,6 @@ function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);las
  requestAnimationFrame(loop)}
 }
 </script>
+<script>(function(){var B='b20261206a';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
