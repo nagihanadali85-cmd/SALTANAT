@@ -691,7 +691,7 @@ function makeWeapon0(w){ const g = new THREE.Group(); if (!w) return g; const st
 function makeShield(team, kind){ const g = new THREE.Group(), tc = TEAMC[team];
   if (kind === 'kite'){ const sh = new THREE.Shape(); sh.moveTo(-.3, .38); sh.lineTo(.3, .38); sh.quadraticCurveTo(.32, -.1, 0, -.62); sh.quadraticCurveTo(-.32, -.1, -.3, .38); add(g, new THREE.ExtrudeGeometry(sh, {depth:.04, bevelEnabled:false}), M(tc.tab), 0, 0, -.02, 1); add(g, BOX, gold, 0, -.05, -.025, .06, .8, .01, false); add(g, BOX, gold, 0, .15, -.025, .5, .06, .01, false); }
   else if (kind === 'tower'){ add(g, BOX, M(tc.tab), 0, -.1, 0, .62, 1.05, .05); add(g, BOX, gold, 0, -.1, -.03, .06, .9, .01, false); add(g, BOX, gold, 0, -.1, -.03, .5, .06, .01, false); add(g, SPL, metal, 0, -.1, -.04, .08, .08, .04); }
-  else { const s = add(g, CYLL, M(tc.tab), 0, 0, 0, .42, .045, .42); s.rotation.x = Math.PI / 2; add(g, new THREE.TorusGeometry(.42, .025, 5, 18), dmetal, 0, 0, 0, 1); add(g, SPL, metal, 0, 0, -.03, .08, .08, .05); add(g, BOX, gold, 0, 0, -.026, .07, .72, .01, false); add(g, BOX, gold, 0, 0, -.026, .72, .07, .01, false); }
+  else { const s = add(g, new THREE.CylinderGeometry(1,1,1,28), M(tc.tab), 0, 0, 0, .42, .045, .42); s.rotation.x = Math.PI / 2; add(g, new THREE.TorusGeometry(.42, .025, 8, 32), dmetal, 0, 0, 0, 1); add(g, new THREE.SphereGeometry(1,16,12), metal, 0, 0, -.03, .08, .08, .05); add(g, BOX, gold, 0, 0, -.026, .07, .72, .01, false); add(g, BOX, gold, 0, 0, -.026, .72, .07, .01, false); }
   return g; }
 function helmet(head, kind, trim, tier){ const hm = tier >= 3 ? metal : dmetal;
   if (kind === 'great' && tier >= 3){ add(head, T(.14, .145, .3, 10), hm, 0, .13, 0, 1); add(head, BOX, M(0x0a0a0a), 0, .13, -.142, .16, .02, .01, false); add(head, BOX, gold, 0, .08, -.145, .02, .1, .01, false); add(head, SPL, hm, 0, .28, 0, .14, .05, .145); }
@@ -965,23 +965,30 @@ function animHorse(legs, mane, tail, tl, br, phase, gait, amp, air, T, sp){
   if (br) br.scale.x = .46 * (1 + Math.sin(T * (amp > .5 ? 3.5 : 1.6)) * (amp > .5 ? .03 : .015)); }
 // ---- Dörtnala bodies, faces, walk cycle and horses wearing SALTANAT gear ----
 const SKC=[0xe8bc98,0xd9a27a,0xc68a62,0xa8724a,0xf0c8a8,0xb57d55];
+function hatFor(head,id,kit){const hero=kit.hero,tier=kit.tier,steel=M(0xa8aeb6,{metalness:.85,roughness:.28}),gl=M(0xd9b24a,{metalness:.85,roughness:.3}),white=M(0xf1ece0,{roughness:.9}),TOR=(r,t)=>new THREE.TorusGeometry(r,t,10,28);
+ if(hero){for(let k=0;k<3;k++){const t=add(head,TOR(.13-k*.008,.05),white,0,.17+k*.05,0,1);t.rotation.x=Math.PI/2}add(head,SPHD,white,0,.3,0,.12,.09,.12);add(head,BOX,gl,0,.27,-.15,.05,.06,.02,false);const f=add(head,CYLD,M(id==='osm'||id==='mem'||id==='saf'?0xc8102e:0xf4f0e8),0,.42,-.11,.012,.28,.012);f.rotation.x=-.35;return}
+ if(id==='osm'){add(head,T2(.118,.13,.3,20),white,0,.33,.01,1);add(head,T2(.136,.136,.05,20),M(0xcfc7b4),0,.19,0,1);const fl=add(head,BOX,white,0,.22,.15,.2,.44,.03);fl.rotation.x=.28;add(head,BOX,gl,0,.3,-.135,.035,.13,.02,false);add(head,SPHD,gl,0,.37,-.135,.03,.03,.015,false)}
+ else if(id==='saf'){add(head,T2(.035,.12,.36,20),M(0xb8101e,{roughness:.8}),0,.36,0,1);for(let k=0;k<2;k++){const t=add(head,TOR(.125-k*.01,.042),white,0,.19+k*.06,0,1);t.rotation.x=Math.PI/2}}
+ else if(id==='mem'){for(let k=0;k<3;k++){const t=add(head,TOR(.135-k*.012,.05),white,0,.17+k*.055,0,1);t.rotation.x=Math.PI/2;t.rotation.z=k*.3}add(head,SPHD,white,0,.29,0,.11,.08,.11);add(head,SPHD,M(0x9a1a1a),0,.34,0,.05,.04,.05,false)}
+ else if(id==='hab'){add(head,SPHD,steel,0,.2,0,.142,.12,.152);const br=add(head,TOR(.16,.024),steel,0,.13,0,1);br.rotation.x=Math.PI/2;br.scale.set(1,1.3,1);add(head,BOX,steel,0,.32,0,.014,.1,.27);if(tier>=3)add(head,SPHD,M(0xf2c200),0,.36,.1,.03,.05,.03,false)}
+ else if(id==='leh'){add(head,T2(.136,.142,.14,20),M(0x4a3020,{roughness:1}),0,.2,0,1);add(head,SPHD,M(0xb3202a,{roughness:.8}),0,.28,0,.12,.08,.12);add(head,SPHD,gl,0,.27,-.14,.025,.025,.015,false);const f=add(head,CYLD,M(0xf4f0e8),.02,.4,-.1,.01,.26,.01);f.rotation.x=-.3}
+ else{add(head,T2(.1,.13,.2,20),M(0xb3202a,{roughness:.8}),0,.27,0,1);add(head,T2(.15,.15,.08,20),M(0x3a2414,{roughness:1}),0,.18,0,1);add(head,SPHD,M(0x3a2414),0,.38,0,.03)}}
 function makeSoldierD(team,kit){const tc=TEAMC[team],C=CULT[kit.cult],light=kit.role==='arch'||kit.tier<=1,id=kit.cult;
- const tab=M(tc.tab,{roughness:.78}),trim=M(C.trim,{roughness:.7}),hairC=pick([0x1a1008,0x24160c,0x3a2414,0x4a2e18,0x5a3a1a]),hair=M(hairC,{roughness:.9});
+ const coat=M(tc.tab,{roughness:.82}),trim=M(C.trim,{roughness:.7}),hairC=pick([0x1a1008,0x24160c,0x3a2414,0x4a2e18,0x5a3a1a]),hair=M(hairC,{roughness:.9});
+ const shirt=M(pick([0xe8e0cc,0xd8ccb0,0xf0ead8]),{roughness:.9}),pantsC=id==='osm'||id==='saf'||id==='mem'?pick([0x2a3a5a,0x3a2a24,0x4a3a2a]):light?0x5a4a32:0x34302c;
  const must=Math.random()<({osm:.85,saf:.8,mem:.6,rus:.65,leh:.9,hab:.45}[id]||.5),beard=Math.random()<({osm:.25,saf:.45,mem:.6,rus:.65,leh:.1,hab:.2}[id]||.3);
- const rig=makePerson({skin:pick(SKC),top:tab,pants:M(light?0x5a4a32:0x34302c,{roughness:.85}),boots:M(0x2a1a10,{roughness:.55}),belt:M(0x3a2414),mustache:must?hair:false,beardMat:beard?hair:null,hairShort:C.helm==='turban'?M(C.trim,{roughness:.85}):C.helm==='fur'?M(0x4a3020,{roughness:.95}):hair,brow:hair,eye:M(pick([0x3a2414,0x2a1a10,0x4a5a3a,0x3a4a6a]))});
+ const rig=makePerson({skin:pick(SKC),top:shirt,coat,coatSleeves:true,pants:M(pantsC,{roughness:.85}),boots:M(id==='osm'||id==='saf'?0x7a2a18:0x2a1a10,{roughness:.55}),belt:trim,mustache:must?hair:false,beardMat:beard?hair:null,hairShort:hair,brow:hair,eye:M(pick([0x3a2414,0x2a1a10,0x4a5a3a,0x3a4a6a]))});
  const torso=rig.torso,r=rig;r.team=team;
- // tabard front/back with trim, armour for heavy troops
- add(torso,BOX,tab,0,.16,-.205,.34,.64,.025);add(torso,BOX,tab,0,.16,.205,.34,.64,.025);add(torso,BOX,trim,0,.42,-.22,.3,.05,.01,false);add(torso,BOX,trim,0,.16,-.22,.05,.5,.01,false);
- if(kit.tier>=3&&!light){const am=M(kit.tier>=4?0xa8aeb6:0x7a8088,{metalness:.75,roughness:.35});add(torso,T2(.228,.2,.36,16),am,0,.4,0,1);for(const s of[-1,1])add(torso,SPHD,am,s*.25,.56,0,.1,.075,.1)}
- else for(const s of[-1,1])add(torso,SPHD,tab,s*.24,.56,0,.085,.06,.09);
- if(kit.hero){const cape=add(torso,BOX,M(tc.tab,{side:THREE.DoubleSide,roughness:.8}),0,.05,.22,.46,1.02,.02);cape.rotation.x=.12;cape.userData.keep=true;r.cape=cape;add(torso,SPHD,gold,0,.6,-.16,.04)}
- helmet(rig.head,kind(kit,C),C.trim,kit.hero?4:kit.tier);
+ add(torso,T2(.24,.215,.08,20),trim,0,.08,0,1);add(torso,BOX,trim,0,.02,-.2,.08,.18,.02);
+ if(kit.tier>=3&&!light&&(id==='hab'||id==='leh'||id==='rus'&&kit.role==='cav')){const am=M(kit.tier>=4?0xb0b6be:0x80868e,{metalness:.85,roughness:.3});add(torso,T2(.245,.215,.34,20),am,0,.42,0,1);for(const s of[-1,1])add(torso,SPHD,am,s*.25,.56,0,.1,.075,.1)}
+ if(kit.hero){const cape=add(torso,BOX,M(tc.tab,{side:THREE.DoubleSide,roughness:.8}),0,.05,.25,.5,1.05,.02);cape.rotation.x=.12;cape.userData.keep=true;r.cape=cape;add(torso,SPHD,gold,0,.6,-.2,.04)}
+ hatFor(rig.head,id,kit);
  const R=r.arms[1].hand,L=r.arms[0].hand;r.main=makeWeapon(kit.main);r.main.rotation.x=-1.1;R.add(r.main);
  if(kit.side&&!isRanged(kit.side)){r.side=makeWeapon(kit.side);r.side.rotation.x=-1.1;R.add(r.side);r.side.visible=false}
  if(kit.side&&isRanged(kit.side)){r.side=makeWeapon(kit.side);if(kit.side.st==='bow'){L.add(r.side);r.side.position.set(0,-.05,0)}else R.add(r.side);r.side.visible=false;
-  const q=new THREE.Group();q.position.set(.1,.3,.22);q.rotation.z=.3;torso.add(q);if(kit.side.st==='bow'){add(q,CYLL,leather,0,0,0,.06,.5,.06);for(let k=0;k<5;k++)add(q,CYLL,cloth2,rnd(-.03,.03),.3,rnd(-.03,.03),.006,.2,.006,false)}else{add(q,BOX,leather,0,-.05,0,.12,.16,.06);add(torso,BOX,leather,0,.36,-.2,.05,.62,.02).rotation.z=.6}}
+  const q=new THREE.Group();q.position.set(.1,.3,.24);q.rotation.z=.3;torso.add(q);if(kit.side.st==='bow'){add(q,CYLD,leather,0,0,0,.06,.5,.06);for(let k=0;k<5;k++)add(q,CYLD,cloth2,rnd(-.03,.03),.3,rnd(-.03,.03),.006,.2,.006,false)}else{add(q,BOX,leather,0,-.05,0,.12,.16,.06);add(torso,BOX,leather,0,.36,-.22,.05,.62,.02).rotation.z=.6}}
  if(kit.shield&&kit.shield!=='none'&&!twoHand(kit.main)){r.shield=makeShield(team,kit.shield);torso.add(r.shield)}
- rig.lids.forEach(l=>l.userData.keep=true);bakeRig(rig.root);r.meshes=[];rig.root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;r.meshes.push(o)}});return r}
+ rig.lids.forEach(l=>l.userData.keep=true);rig.tails.forEach(t=>t.children.forEach(m=>m.userData.keep=false));bakeRig(rig.root);r.meshes=[];rig.root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;r.meshes.push(o)}});return r}
 function kind(kit,C){return kit.role==='arch'&&C.helm!=='turban'&&C.helm!=='fur'?'hood':C.helm}
 function T2(rt,rb,h,seg){return new THREE.CylinderGeometry(rt,rb,h,seg||14)}
 function poseUnitD(u,dt,TT){const r=u.rig,w8=Math.min(1,dt*12),sp=Math.hypot(u.vx,u.vz);u.walkPh=(u.walkPh||0)+dt*(2.2+sp*1.6);const amt=Math.min(1.2,sp/3.2);
@@ -1188,7 +1195,7 @@ function enter(rid){const r=S.r.find(x=>x.id===rid);if(!r)return;if(curS!==S){cl
  $('w3help').style.opacity=1;setTimeout(()=>$('w3help').style.opacity=.35,9000)}
 function exit(msg){if(!w3on)return;w3on=false;box.style.display='none';if(document.pointerLockElement)document.exitPointerLock();if(P){scene.remove(P.rig.root);if(P.mount)scene.remove(P.mount.m.g);P=null}
  $('zoom').style.display='';if(phase==='battle'){$('ctlB').classList.add('on');if(fmode===1&&S.r.some(r=>r.id===PRID&&!r.st))send({c:'st',ids:[PRID]})}if(msg)banner(msg,2500);fit()}
-weather();
+weather();if(location.hash==='#vitrin')window.__w3={turn:d=>{yaw+=d},pitch:v=>{pitch=v}};
 return{enter,exit,frame,clear,weather};
 
 }
