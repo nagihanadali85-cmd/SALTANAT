@@ -1112,7 +1112,7 @@ function bowShot(){const s=nearestFoe(45,.3,yaw);SFX.arrow();if(s){send({c:'hit'
 const BL=[];function blood(u){for(let i=0;i<5;i++){let m=BL.find(b=>!b.on);if(!m){m={m:new THREE.Mesh(SPL,M(0x8a0a0a)),on:false};scene.add(m.m);BL.push(m)}m.on=true;m.m.visible=true;m.m.scale.setScalar(rnd(.03,.06));m.m.position.set(u.x+rnd(-.15,.15),1.3,u.z+rnd(-.15,.15));m.v=[rnd(-2,2),rnd(1,3),rnd(-2,2)];m.life=rnd(.4,.8)}}
 // --- per frame ---
 let lastFrameIds=new Set(),shT=0;
-function frame(t,dt){perfT=t;if(!S)return;const R=S.r,me3=S.r.find(x=>x.id===PRID);if(!me3||me3.st){exit(me3&&me3.st?'Birliğin bozguna uğradı!':'Birliğin yok oldu!');return}
+function frame(t,dt){perfT=t;if(!S)return;const R=S.r;let me3=S.r.find(x=>x.id===PRID&&!x.st);if(!me3){let bd=1e9;for(const x of S.r)if(x.o===me&&!x.st){const d=Math.hypot(x.x/10-P.x,x.y/10-P.z);if(d<bd){bd=d;me3=x}}if(!me3)me3=S.r.find(x=>x.id===PRID)||{ty:0,hp:0,mh:1,id:PRID};else{PRID=me3.id;if(fmode)setFol(fmode)}}
  playerStep(dt);aoN=0;ao(P.x,P.z,P.mount?1.3:.9,P.mount?2.8:.9,P.mount?P.mount.face:P.face);
  const cx=P.x,cz=P.z,Rc=TOUCH?26:42,Rv=TOUCH?30:48;budget=TOUCH?6:14;const seen=new Set();let imN=0,hoN=0;
  const byId=new Map(R.map(r=>[r.id,r]));
