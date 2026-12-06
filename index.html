@@ -320,6 +320,19 @@ const CMD={
   {ad:'Matyas Korvin',b:'hp',bd:'Bütün birlikler %10 daha dayanıklı.',bil:'Kral Matyas Korvin, döneminin en güçlü ordularından biri sayılan paralı Kara Ordu’yu kurdu.'}],
  bab:[{ad:'Babür Şah',b:'top',bd:'Toplar %30 daha güçlü.',bil:'Babür Şah 1526 Panipat Savaşı’nda arabaları zincirleyip arkasına top ve tüfekçi yerleştirdi; bu taktiği Osmanlılardan öğrenmişti.'},
   {ad:'Ekber Şah',b:'tufek',bd:'Tüfekli birlikler %20 daha güçlü.',bil:'Ekber Şah Babür İmparatorluğu’nu Hindistan’ın büyük bölümüne yaydı ve 49 yıl hüküm sürdü.'}]};
+const BD={hiz:'Bütün birlikler %12 daha hızlı.',menzil:'Menzilli birliklerin menzili çok daha uzun.',agir:'Ağır süvari ve ağır piyade %20 daha güçlü.',savunma:'Bütün birlikler %12 daha az hasar alır.',ozel:'Özel güç %35 daha sık kullanılır.'};
+const C2=(ad,b,bil)=>({ad,b,bd:BD[b],bil});
+[['osm',[C2('Barbaros Hayreddin Paşa','ozel','Barbaros Hayreddin Paşa 1538’de Preveze’de Haçlı donanmasını yendi ve Akdeniz’i bir Osmanlı gölüne çevirdi.'),C2('Sokollu Mehmed Paşa','hiz','Sokollu Mehmed Paşa üç padişaha sadrazamlık yaptı; Don ile Volga’yı bir kanalla birleştirmeyi bile planladı.'),C2('Merzifonlu Kara Mustafa Paşa','agir','Merzifonlu Kara Mustafa Paşa 1683’te dev bir orduyla Viyana’yı kuşattı ama Leh ve Alman kuvvetleri karşısında yenildi.')]],
+ ['saf',[C2('Şah Tahmasb','savunma','Şah Tahmasb 52 yıl hüküm sürdü; 1555 Amasya Antlaşması ile Osmanlı-Safevi sınırı çizildi.'),C2('Allahverdi Han','agir','Gürcü kökenli Allahverdi Han, Şah Abbas’ın gulam ordusunun en ünlü komutanıydı.')]],
+ ['mem',[C2('Sultan Kalavun','savunma','Sultan Kalavun 1281’de Humus’ta Moğol ordusunu yendi; Kahire’deki büyük hastane ve külliyesiyle de tanınır.'),C2('Kansu Gavri','menzil','Kansu Gavri, 1516’da Mercidabık’ta Yavuz Sultan Selim’e karşı savaşırken hayatını kaybetti.')]],
+ ['hab',[C2('Raimondo Montecuccoli','agir','Montecuccoli 1664’te Raab Nehri kıyısındaki Saint Gotthard Savaşı’nda Osmanlı ordusunu durdurdu.'),C2('Niklas Salm','savunma','Yaşlı general Niklas Salm 1529’da Viyana’yı Kanuni Sultan Süleyman’ın kuşatmasına karşı savundu.')]],
+ ['leh',[C2('Stanisław Żółkiewski','moral','Hetman Żółkiewski 1610’da Kluşino’da Rus ordusunu yendi; 1620’de Cecora’da Osmanlı ordusuna karşı savaşırken öldü.'),C2('Stanisław Koniecpolski','hiz','Hetman Koniecpolski Tatar akınlarına karşı Leh sınırlarını uzun yıllar korudu.')]],
+ ['rus',[C2('Dmitri Pojarski','moral','Knez Dmitri Pojarski 1612’de Moskova’yı Leh işgalinden kurtaran halk ordusuna komuta etti.'),C2('Vasili Golitsin','hiz','Vasili Golitsin 1687 ve 1689’da Kırım üzerine iki büyük sefer düzenledi.')]],
+ ['krm',[C2('Hacı I. Giray','savunma','Hacı I. Giray 1441’de Kırım Hanlığı’nı kurdu ve Giray hanedanının atası oldu.'),C2('III. İslam Giray','menzil','III. İslam Giray 1648’de Kazak hetmanı Hmelnitski ile birlik olup Lehistan’a karşı savaştı.')]],
+ ['ven',[C2('Lazzaro Mocenigo','ozel','Lazzaro Mocenigo 1650’lerde Çanakkale Boğazı’nda Osmanlı donanmasıyla çarpıştı.'),C2('Bartolomeo Colleoni','agir','Bartolomeo Colleoni Venedik’in hizmetinde savaşan ünlü bir kondotiyer, yani paralı asker komutanıydı.')]],
+ ['mac',[C2('Pál Kinizsi','agir','Dev yapılı Pál Kinizsi 1479’da Ekmek Tarlası (Kenyérmező) Savaşı’nda Osmanlı akıncılarını yendi.'),C2('Zrínyi Miklós','savunma','Zrínyi Miklós 1566’da Zigetvar Kalesi’ni Kanuni Sultan Süleyman’ın ordusuna karşı son nefesine kadar savundu.')]],
+ ['bab',[C2('Hümayun','hiz','Babür’ün oğlu Hümayun tahtını kaybetti, Safevi yardımıyla 1555’te Delhi’yi geri aldı.'),C2('Bayram Han','agir','Bayram Han genç Ekber Şah’ın naibiydi; 1556’daki İkinci Panipat Savaşı’nda Babür ordusunu zafere taşıdı.')]]
+].forEach(([k,l])=>CMD[k].push(...l));
 const cmdOf=o=>CMD[EMP[S.p[o].e].id][S.p[o].cmd||0];
 let cmdSel=0;
 const COARSE=matchMedia('(pointer:coarse)').matches;let LOWGFX=COARSE;try{const g=localStorage.getItem('saltanat-grafik');if(g)LOWGFX=g==='hafif'}catch(e){}
@@ -402,8 +415,8 @@ $('bReady').onclick=()=>{if(phase!=='deploy')return;myArmy={c:cmdSel,l:D.regs.ma
 function mkP(e,c=0){return{e,cmd:c,sp:25,buff:0,slow:0,sh:0,cl:0}}
 let nid=1;
 function mkReg(o,ty,x,y,f,el){const md=EMP[S.p[o].e].mod,R=ROLE[ty];let mh=R.mh*((md.hp||[])[ty]||1),dmg=R.dmg*((md.dmg||[])[ty]||1),sm=1;if(el){mh=1800;dmg=140}
- const cb=cmdOf(o).b;if(cb==='top'&&ty===3)dmg*=1.3;if(cb==='tufek'&&RNG(ty))dmg*=1.2;if(cb==='hp')mh*=1.1;if(cb==='atli'&&(ty===2||ty===5||ty===6)){dmg*=1.2;sm=1.1}if(cb==='piyade'&&(ty===0||ty===7))mh*=1.2;
- return{id:nid++,o,ty,x,y,a:o?Math.PI:0,f:f?1:0,hp:mh,mh,dmg,rng:R.rng+((md.rng||[])[ty]||0),spd:R.spd*((md.spd||[])[ty]||1)*sm,atk:R.atk,at:Math.random()*.5,ord:'hold',tx:x,ty2:y,tgt:0,st:0,el:el?1:0,mv:0,mt:0}}
+ const cb=cmdOf(o).b;if(cb==='top'&&ty===3)dmg*=1.3;if(cb==='tufek'&&RNG(ty))dmg*=1.2;if(cb==='hp')mh*=1.1;if(cb==='atli'&&(ty===2||ty===5||ty===6)){dmg*=1.2;sm=1.1}if(cb==='piyade'&&(ty===0||ty===7))mh*=1.2;if(cb==='hiz')sm*=1.12;if(cb==='agir'&&(ty===6||ty===7)){mh*=1.2;dmg*=1.1}const radd=cb==='menzil'&&RNG(ty)?50:0;
+ return{id:nid++,o,ty,x,y,a:o?Math.PI:0,f:f?1:0,hp:mh,mh,dmg,rng:R.rng+((md.rng||[])[ty]||0)+radd,spd:R.spd*((md.spd||[])[ty]||1)*sm,atk:R.atk,at:Math.random()*.5,ord:'hold',tx:x,ty2:y,tgt:0,st:0,el:el?1:0,mv:0,mt:0}}
 function startBattle(){nid=1;const A=[me===0?myArmy:foeArmy,me===0?foeArmy:myArmy];
  const cl=o=>Math.max(0,Math.min(CMD[EMP[gEmps[o]].id].length-1,A[o].c|0));
  S={t:0,r:[],pr:[],over:-1,p:[mkP(gEmps[0],cl(0)),mkP(gEmps[1],cl(1))],tot:[0,0]};
@@ -430,7 +443,7 @@ function lineSlots(list,A,B,side){const L=Math.hypot(B.x-A.x,B.y-A.y)||1,ux=(B.x
 const auraR=o=>cmdOf(o).b==='moral'?330:240;
 const inRiver=(x,y)=>Math.abs(x-RIVER(y))<32&&!BR.some(b=>Math.abs(y-b)<32);
 function angTo(a,b){let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d}
-function hurt(T,d){if(T.dead)return;if(S.p[T.o].sh>0)d*=.5;T.hp-=d;if(T.hp<=0){T.hp=0;T.dead=1}}
+function hurt(T,d){if(T.dead)return;if(S.p[T.o].sh>0)d*=.5;if(cmdOf(T.o).b==='savunma')d*=.88;T.hp-=d;if(T.hp<=0){T.hp=0;T.dead=1}}
 function deal(r,T,contact){const p=S.p[r.o],g=geo(r.ty,r.f);let d=r.dmg*(p.buff>0?1.3:1)*MUL[r.ty][T.ty]*(.35+.65*r.hp/r.mh);
  if(RNG(r.ty)&&contact)d*=.5;if(r.ty===1&&geo(1,r.f).r<=2)d*=1.15;if(T.ty!==3&&geo(T.ty,T.f).r>=3&&(r.ty===2||r.ty===6))d*=.7;
  const side=Math.abs(angTo(T.a,Math.atan2(r.y-T.y,r.x-T.x)));if(side>2.1)d*=1.6;else if(side>1.1)d*=1.3;
@@ -486,7 +499,7 @@ function act(pi,c){if(!S||S.over>=0||phase!=='battle')return;const own=(c.ids||[
  else if(c.c==='fl'&&own.length&&isFinite(c.x+c.y)){const r=own[0];r.ord='move';r.tgt=0;r.fa=null;r.tx=Math.max(20,Math.min(W-20,+c.x));r.ty2=Math.max(30,Math.min(H-30,+c.y))}
  else if(c.c==='hit'&&own.length){const r=own[0],T=S.r.find(e=>e.id===c.tid&&e.o!==pi&&!e.dead),px=+c.x,py=+c.y;if(!T||!isFinite(px+py)||S.t-(r.hcT??-9)<.4||Math.hypot(px-r.x,py-r.y)>300)return;if(Math.hypot(T.x-px,T.y-py)-rad(T)>(c.rg?380:50))return;r.hcT=S.t;hurt(T,(c.rg?30:46)*(S.p[pi].buff>0?1.3:1));S.pr.push({a:[T.x,T.y],b:[T.x,T.y],k:4,t:0,life:.2})}
  else if(c.c==='ln'&&own.length&&isFinite(c.ax+c.ay+c.bx+c.by)){for(const q of lineSlots(own,{x:c.ax,y:c.ay},{x:c.bx,y:c.by},pi)){const r=q.r;r.ord='move';r.tgt=0;r.tx=Math.max(20,Math.min(W-20,q.x));r.ty2=Math.max(30,Math.min(H-30,q.y));if(r.ty!==3&&r.ty!==4)r.f=q.f;r.fa=q.a}}
- else if(c.c==='sp'){const p=S.p[pi];if(p.sp>0)return;p.sp=EMP[p.e].cd;special(pi,+c.x||800,+c.y||450)}}
+ else if(c.c==='sp'){const p=S.p[pi];if(p.sp>0)return;p.sp=EMP[p.e].cd*(cmdOf(pi).b==='ozel'?.65:1);special(pi,+c.x||800,+c.y||450)}}
 
 // ---------- yapay zekâ ----------
 function aiArmy(){const e=gEmps[1],b=BUD*[.77,1,1.23][diff],c=[0,0,0,0,0,0,0,0];let left=b;const w=[[0,.27],[1,.18],[2,.13],[3,.09],[5,.12],[6,.09],[7,.12]];
