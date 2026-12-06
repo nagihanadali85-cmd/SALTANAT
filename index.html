@@ -614,10 +614,27 @@ function speak(txt,lang,pitch){if(muted||!('speechSynthesis' in window))return;c
 const MALE=/(\bmale|erkek|tolga|cem\b|ahmet|emre|kerem|murat|stefan|markus|hans|conrad|killian|florian|jonas|dariusz|krzysztof|jacek|marek|pavel|maxim|dmitr|yuri|daniel|david|mark\b|george|james|thomas|aaron|fred|alex\b|jorge|reed|rocko|grandpa|eddy)/i,FEMALE=/(female|kad[ıi]n|yelda|seda|filiz|zeynep|emel|anna|katja|hedda|petra|zofia|ewa|paulina|agnieszka|milena|irina|svetlana|ekaterina|dariya|samantha|zira|helena|susan|karen|victoria|moira|tessa|sandy|shelley|grandma|flo)/i;
 const VCACHE={};function voiceFor(lang){if(VCACHE[lang]&&VOICES.length)return VCACHE[lang];const two=lang.slice(0,2).toLowerCase();let L=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(two));if(!L.length)L=VOICES.filter(v=>/^tr/i.test(v.lang));
  const sc=v=>(MALE.test(v.name+' '+v.voiceURI)?3:0)-(FEMALE.test(v.name+' '+v.voiceURI)?3:0)+(v.localService?.5:0);L.sort((a,b)=>sc(b)-sc(a));const v=L[0]||null;return VCACHE[lang]={v,male:!!v&&sc(v)>=2.5}}
-function roar(v=.5,len=1.1){if(muted||!au())return;for(let i=0;i<7;i++){const f=85+Math.random()*70,d=Math.random()*.25;const t0=AC.currentTime+d,o=AC.createOscillator(),b1=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*1.25,t0+.25);o.frequency.linearRampToValueAtTime(f*.9,t0+len);
+const FORM={a:[730,1090,2440],u:[320,800,2240],e:[530,1840,2480],o:[570,840,2410],l:[380,1000,2500],r:[450,1250,1600],h:[730,1090,2440]};
+const CHANT={allah:[['a',.2,1,.9],['l',.07,.94,.35],['a',.42,1.14,1],['_',.16],['a',.2,1,.9],['l',.07,.94,.35],['a',.5,1.18,1]],ura:[['u',.38,.95,.75],['r',.06,1,.45],['a',.85,1.2,1]],hurra:[['h',.06,1,.3],['u',.24,.98,.8],['r',.06,1,.45],['a',.75,1.2,1]],
+ yell:[['h',.06,1,.3],['a',1.05,1.22,1]],hey:[['h',.04,1,.3],['e',.22,1.15,1],['_',.14],['h',.04,1,.3],['e',.26,1.2,1]]};
+let REV=null;function revBus(){if(REV)return REV;const len=AC.sampleRate*1.6,b=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ const cv=AC.createConvolver();cv.buffer=b;const wet=AC.createGain();wet.gain.value=.35;const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;
+ const inp=AC.createGain();inp.connect(lp);lp.connect(comp);comp.connect(master);lp.connect(cv);cv.connect(wet);wet.connect(master);return REV=inp}
+function chant(kind,vol=.6,n=12,delay=0){if(muted||!au())return;const P=CHANT[kind]||CHANT.yell,bus=revBus(),t00=AC.currentTime+.03+delay;
+ for(let i=0;i<n;i++){const base=92+Math.random()*68,t0=t00+Math.random()*.09,o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():null;o.type='sawtooth';
+  lfo.frequency.value=4.5+Math.random()*2;lg.gain.value=base*.025;lfo.connect(lg);lg.connect(o.frequency);const fs=[0,1,2].map(k=>{const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=[6,9,12][k];const fg=AC.createGain();fg.gain.value=[1,.55,.22][k];g.connect(f);f.connect(fg);fg.connect(pan||bus);return f});if(pan){pan.pan.value=Math.random()*1.6-.8;pan.connect(bus)}
+  o.connect(g);g.gain.setValueAtTime(.0001,t0);let t=t0;const amp=vol*.09*(.7+Math.random()*.6),jit=.94+Math.random()*.12;
+  for(const [v,d,pm,am] of P){const dd=d*(.9+Math.random()*.2);if(v==='_'){g.gain.setTargetAtTime(.0001,t,.03);t+=dd;continue}const F=FORM[v];
+   fs.forEach((f,k)=>f.frequency.setTargetAtTime(F[k]*jit,t,.025));o.frequency.setTargetAtTime(base*pm,t,.05);g.gain.setTargetAtTime(amp*am,t,.03);t+=dd}
+  g.gain.setTargetAtTime(.0001,t,.08);o.start(t0);lfo.start(t0);o.stop(t+.6);lfo.stop(t+.6)}
+ // breath / shouting noise layer
+ nz(1.2,900,.7,vol*.08,'bandpass',delay)}
+function roar(v=.5,len=1.1){chant('yell',v,10);return;if(muted||!au())return;for(let i=0;i<7;i++){const f=85+Math.random()*70,d=Math.random()*.25;const t0=AC.currentTime+d,o=AC.createOscillator(),b1=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*1.25,t0+.25);o.frequency.linearRampToValueAtTime(f*.9,t0+len);
  b1.type='bandpass';b1.frequency.value=480+Math.random()*320;b1.Q.value=2.5;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v*.06,t0+.12);g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(b1);b1.connect(g);g.connect(master);o.start(t0);o.stop(t0+len+.05)}nz(len,900,.8,v*.12,'bandpass')}
 const BUB=[];function bubble(r,txt){if(!r||BUB.length>8)return;BUB.push({x:r.x,y:r.y,txt:CRYTR[txt]||txt,t:0,o:r.o})}
-function cryFor(o,kind,r){const c=CRY[EMP[S.p[o].e].id];const txt=kind==='rout'?c.r:kind==='win'?c.w:pick2(c.c);if(r)bubble(r,txt);speak(txt,c.l,o===me?.85:.65)}
+const CHK={osm:'allah',saf:'allah',mem:'allah',hab:'hurra',leh:'hurra',rus:'ura'};
+function cryFor(o,kind,r){const id=EMP[S.p[o].e].id,c=CRY[id];const txt=kind==='rout'?c.r:kind==='win'?c.w:pick2(c.c);if(r)bubble(r,txt);const v=o===me?.75:.45,n=o===me?14:10;
+ if(kind==='rout')chant('hey',v,n);else if(kind==='win'){chant(CHK[id],v+.1,18);chant(CHK[id],v+.1,18,1.9)}else chant(Math.random()<.65?CHK[id]:'yell',v,n)}
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
 let prevCh=new Map(),prevSt=new Map(),cryT=0;
 function cryTick(dt){if(phase!=='battle'||!S)return;cryT-=dt;
