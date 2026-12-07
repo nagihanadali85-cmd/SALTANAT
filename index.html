@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="build" content="b20261207d">
+<meta name="build" content="b20261207e">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -236,7 +236,7 @@ const ROLE=[
  {n:'Ağır süvari',N:8,mh:1650,dmg:120,rng:0,spd:60,atk:1.1,cost:270,d:'Zırhlı atlılar. Hücumu durdurulamaz.'},
  {n:'Ağır piyade',N:20,mh:1750,dmg:72,rng:0,spd:27,atk:1.1,cost:160,d:'Zırhlı seçkin piyade. Atlılara karşı duvar gibi.'}];
 const MNT=ty=>ty===2||ty===4||ty===5||ty===6,RNG=ty=>ty===1||ty===5,TYPES=[0,1,2,3,5,6,7],G2T=[null,[0,7],[1,5],[2,6],[3],[4]];
-const BOWF=new Set(['mem','krm','mog']),BOWH=new Set(['osm','saf','mem','krm','bab','rus','leh','mac','mog']);
+const BOWF=new Set(['mem','krm','mog','mkd']),BOWH=new Set(['osm','saf','mem','krm','bab','rus','leh','mac','mog','mkd']);
 const MUL=[[1,1,1.6,1.2,1.3,1.5,1.4,.9],[1.3,1,1,1.2,1,1.1,.8,1.1],[1,1.6,1,1.4,1,1,.9,.7],[1,1,1,1,1,1,1,1.2],[1,1.4,1,1.3,1,1.2,1,.9],[1.2,1,.9,1.2,1,1,.7,1],[1.2,1.8,1.3,1.5,1.2,1.4,1,.8],[1.1,1.1,1.8,1.2,1.3,1.6,1.6,1]];
 const SIZES=[{n:'Küçük',b:1500,m:14},{n:'Büyük',b:3200,m:28},{n:'Dev',b:5000,m:42}],MAXALL=42;let BUD=1500,MAXR=14,sizeI=0;try{sizeI=Math.min(2,+localStorage.getItem('saltanat-boyut')||0)}catch(e){}BUD=SIZES[sizeI].b;MAXR=SIZES[sizeI].m;
 const EMP=[
@@ -261,7 +261,9 @@ const EMP=[
  {id:'bab',ad:'Babür İmparatorluğu',yil:'1526–1857',c:'#0f6b6b',c2:'#e8c45a',u:['Babür Piyadesi','Tüfekçi','Babür Süvarisi','Babür Topu','','Atlı Okçu','Savaş Fili','Racput Muhafızı'],sp:'Panipat Topçusu',spd:'Haritada seçtiğin yere top yağdırır.',bonus:'Savaş filleri çok dayanıklı.',cd:45,mod:{hp:[1,1,1,1,1,1,1.35,1],spd:[1,1,1,1,1,1,.72,1]},
   bil:'Babür Şah 1526’da Panipat’ta topçu ve tüfekçilerle Delhi Sultanlığı’nı yenip Babür İmparatorluğu’nu kurdu. Babür ordusunda savaş filleri de kullanılırdı. Taç Mahal’i Babür hükümdarı Şah Cihan yaptırdı.'},
  {id:'mog',ad:'Moğol İmparatorluğu',yil:'1206–1368',c:'#2a4fa0',c2:'#e8c45a',u:['Moğol Piyadesi','Moğol Okçusu','Moğol Atlısı','Mancınık','','Moğol Atlı Okçusu','Keşik Süvarisi','Keşik Muhafızı'],sp:'Tümen Akını',spd:'Savaş alanına iki atlı okçu birliği gelir ve 8 saniye boyunca bütün birliklerin %30 güçlenir.',bonus:'Atlı okçular %25 daha güçlü, %15 daha hızlı.',cd:50,mod:{spd:[1,1,1.08,1,1,1.15,1,1],dmg:[1,1,1,1,1,1.25,1,1]},
-  bil:'Cengiz Han 1206’daki kurultayda bütün Moğol boylarını birleştirdi. Moğollar onluk, yüzlük, binlik ve on binlik (tümen) birliklerle savaşırdı. Torunları zamanında Moğol İmparatorluğu tarihin en geniş kara imparatorluğu oldu.'}];
+  bil:'Cengiz Han 1206’daki kurultayda bütün Moğol boylarını birleştirdi. Moğollar onluk, yüzlük, binlik ve on binlik (tümen) birliklerle savaşırdı. Torunları zamanında Moğol İmparatorluğu tarihin en geniş kara imparatorluğu oldu.'},
+ {id:'mkd',ad:'Makedonya İmparatorluğu',yil:'MÖ 336–323',c:'#5b2a86',c2:'#e8c45a',u:['Hipaspist','Giritli Okçu','Tesalya Süvarisi','Mancınık','','Atlı Cirit Atıcı','Hetairoi Süvarisi','Sarissa Falanksı'],sp:'Örs ve Çekiç',spd:'Falanks düşmanı önden tutarken Hetairoi süvarisi yandan dalar: savaş alanına bir ağır süvari birliği gelir ve 8 saniye boyunca bütün birliklerin %30 güçlenir.',bonus:'Sarissa falanksı %25 daha dayanıklı, Hetairoi süvarisi %15 daha güçlü.',cd:50,mod:{hp:[1,1,1,1,1,1,1,1.25],dmg:[1,1,1,1,1,1,1.15,1]},
+  bil:'Büyük İskender 20 yaşında Makedonya kralı oldu. 13 yıl içinde Yunanistan’dan Mısır’a ve Hindistan’a kadar uzanan bir imparatorluk kurdu; girdiği büyük meydan savaşlarının hiçbirini kaybetmedi.'}];
 const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 const RIVER=y=>800+Math.sin(y/140)*38+Math.sin(y/53)*10;
 {const b=bg.getContext('2d');let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
@@ -304,6 +306,7 @@ function flag(c,id,x,y,w,h,t){c.save();c.translate(x,y);const wv=k=>Math.sin(t*4
  else if(id==='mac')band(['#c8102e','#f4efe4','#c8102e','#f4efe4','#c8102e','#f4efe4','#c8102e','#f4efe4']);
  else if(id==='bab'){band(['#0f6b6b']);c.fillStyle='#e8c45a';c.beginPath();c.arc(w*.5,h*.5,h*.24,0,7);c.fill();c.fillStyle='#0f6b6b';c.beginPath();c.arc(w*.56,h*.46,h*.2,0,7);c.fill()}
  else if(id==='mog'){band(['#2a4fa0']);c.fillStyle='#e8c45a';c.beginPath();c.arc(w*.45,h*.58,h*.16,0,7);c.fill();c.beginPath();c.moveTo(w*.33,h*.36);c.quadraticCurveTo(w*.45,h*.05,w*.57,h*.36);c.closePath();c.fill();c.fillRect(w*.22,h*.25,w*.06,h*.6);c.fillRect(w*.62,h*.25,w*.06,h*.6)}
+ else if(id==='mkd'){band(['#5b2a86']);c.fillStyle='#e8c45a';const cx=w*.45,cy=h*.5,R1=h*.3;for(let k=0;k<16;k++){const a=k/16*6.283;c.beginPath();c.moveTo(cx+Math.cos(a-.13)*R1*.35,cy+Math.sin(a-.13)*R1*.35);c.lineTo(cx+Math.cos(a)*R1,cy+Math.sin(a)*R1);c.lineTo(cx+Math.cos(a+.13)*R1*.35,cy+Math.sin(a+.13)*R1*.35);c.fill()}c.beginPath();c.arc(cx,cy,R1*.3,0,7);c.fill()}
  c.restore()}
 
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(g)},${f(b)})`}
@@ -344,6 +347,12 @@ const C2=(ad,b,bil)=>({ad,b,bd:BD[b],bil});
  ['bab',[C2('Hümayun','hiz','Babür’ün oğlu Hümayun tahtını kaybetti, Safevi yardımıyla 1555’te Delhi’yi geri aldı.'),C2('Bayram Han','agir','Bayram Han genç Ekber Şah’ın naibiydi; 1556’daki İkinci Panipat Savaşı’nda Babür ordusunu zafere taşıdı.')]]
 ].forEach(([k,l])=>CMD[k].push(...l));
 CMD.osm.push({ad:'Yıldırım Bayezid',b:'hiz',bd:'Bütün birlikler %12 daha hızlı.',bil:'Yıldırım Bayezid, ordusunu şimşek gibi hızlı yürüttüğü için “Yıldırım” lakabını aldı; 1396’da Niğbolu’da büyük Haçlı ordusunu yendi.'});
+CMD.mkd=[{ad:'Büyük İskender',b:'hucum',bd:'Atlı hücumları çok daha sert.',bil:'İskender MÖ 331’de Gaugamela’da Hetairoi süvarisinin başında Pers kralı III. Darius’un merkezine daldı ve Pers İmparatorluğu’nu yıktı.'},
+ {ad:'II. Filip',b:'piyade',bd:'Piyadeler %20 daha dayanıklı.',bil:'İskender’in babası II. Filip, Makedon falanksını uzun sarissa mızraklarıyla yeniden kurdu ve oğluna yenilmez bir ordu bıraktı.'},
+ {ad:'Parmenion',b:'savunma',bd:BD.savunma,bil:'Yaşlı general Parmenion, Gaugamela’da ordunun sol kanadını Pers saldırılarına karşı saatlerce tuttu.'},
+ {ad:'Kara Kleitos',b:'moral',bd:'Komutan çevresi daha geniş, birlikler zor bozulur.',bil:'Kara Kleitos, MÖ 334’te Granikos Savaşı’nda İskender’e inen kılıç darbesini son anda kesip onun hayatını kurtardı.'},
+ {ad:'Krateros',b:'agir',bd:BD.agir,bil:'Krateros falanksın en sevilen komutanıydı; İskender’in seferlerinde ağır piyadeyi yönetti.'},
+ {ad:'Ptolemaios',b:'ozel',bd:BD.ozel,bil:'İskender’in yakın arkadaşı Ptolemaios, onun ölümünden sonra Mısır’ın kralı oldu ve İskenderiye’yi büyük bir bilim şehrine çevirdi.'}];
 CMD.mog=[{ad:'Cengiz Han',b:'hucum',bd:'Atlı hücumları çok daha sert.',bil:'Temuçin 1206’da kurultayda “Cengiz Han” unvanını aldı; dağınık bozkır boylarını birleştirip Çin’den Harezm’e kadar uzanan bir imparatorluk kurdu.'},
  {ad:'Subutay Bahadır',b:'hiz',bd:BD.hiz,bil:'Subutay, Cengiz Han’ın en büyük generaliydi; 1241’de Macaristan’da Mohi (Şayo) Savaşı’nı kazandı.'},
  {ad:'Cebe Noyan',b:'menzil',bd:BD.menzil,bil:'Usta okçu Cebe, bir savaşta Cengiz Han’ın atını vurdu; Cengiz onu cezalandırmak yerine komutanı yaptı.'},
@@ -368,7 +377,7 @@ let cnt=[4,3,2,1,0,1,0,1],D=null,sel=new Set(),marks=new Map(),aim=false,myArmy=
 
 // ---------- ekranlar ----------
 function show(id){for(const s of document.querySelectorAll('.scr,#game'))s.classList.toggle('on',s.id===id)}
-function flagCss(e){const f={osm:'linear-gradient(#c8102e,#c8102e)',saf:'linear-gradient(#1f7a4a,#1f7a4a)',mem:'linear-gradient(#d9a400 0 40%,#7a1f1f 40% 60%,#d9a400 60%)',hab:'linear-gradient(#2a2a2a 50%,#f2c200 50%)',leh:'linear-gradient(#f4f1ea 50%,#c8102e 50%)',rus:'linear-gradient(#fff 33%,#2e4f9e 33% 66%,#c8102e 66%)',krm:'linear-gradient(#2f7fb8,#2f7fb8)',ven:'linear-gradient(#8b1a2b,#8b1a2b)',mac:'repeating-linear-gradient(#c8102e 0 3px,#f4efe4 3px 6px)',bab:'linear-gradient(#0f6b6b,#0f6b6b)',mog:'radial-gradient(circle at 45% 58%,#e8c45a 0 22%,#2a4fa0 24%)'};return f[EMP[e].id]}
+function flagCss(e){const f={osm:'linear-gradient(#c8102e,#c8102e)',saf:'linear-gradient(#1f7a4a,#1f7a4a)',mem:'linear-gradient(#d9a400 0 40%,#7a1f1f 40% 60%,#d9a400 60%)',hab:'linear-gradient(#2a2a2a 50%,#f2c200 50%)',leh:'linear-gradient(#f4f1ea 50%,#c8102e 50%)',rus:'linear-gradient(#fff 33%,#2e4f9e 33% 66%,#c8102e 66%)',krm:'linear-gradient(#2f7fb8,#2f7fb8)',ven:'linear-gradient(#8b1a2b,#8b1a2b)',mac:'repeating-linear-gradient(#c8102e 0 3px,#f4efe4 3px 6px)',bab:'linear-gradient(#0f6b6b,#0f6b6b)',mog:'radial-gradient(circle at 45% 58%,#e8c45a 0 22%,#2a4fa0 24%)',mkd:'radial-gradient(circle at 45% 50%,#e8c45a 0 20%,#5b2a86 23%)'};return f[EMP[e].id]}
 function renderPick(){
  $('empGrid').innerHTML=EMP.map((e,i)=>`<button class="emp${i===myEmp?' sel':''}" data-e="${i}"><h3><span class="flag" style="background:${flagCss(i)}"></span>${e.ad}</h3><div class="y">${e.yil}</div><p><b>${e.sp}:</b> ${e.spd}</p><p><b>Üstünlük:</b> ${e.bonus}</p><p style="opacity:.8">${e.u.filter(Boolean).join(' · ')}</p></button>`).join('');
  $('empFact').textContent=myEmp<0?'Bir imparatorluk seç; her birinin askerleri, özel gücü ve tarihi farklı.':'Biliyor muydun? '+EMP[myEmp].bil;
@@ -516,10 +525,11 @@ function special(pi,x,y){const p=S.p[pi],id=EMP[p.e].id,X=SD(pi)?W-60:60,Y0=NP==
  else if(id==='krm'){S.r.push(mkReg(pi,5,X,Y0-120,0));S.tot[SD(pi)]+=S.r[S.r.length-1].mh;S.r.push(mkReg(pi,5,X,Y0+120,0))}
  else if(id==='ven'){p.sh=8;for(const r of S.r)if(r.o===pi&&!r.st)r.hp=Math.min(r.mh,r.hp+r.mh*.2)}
  else if(id==='mac'){p.buff=10}
+ else if(id==='mkd'){p.buff=8;S.r.push(mkReg(pi,6,X,Y0+(Math.random()<.5?-140:140),0))}
  else if(id==='mog'){p.buff=8;S.r.push(mkReg(pi,5,X,Y0-120,0));S.tot[SD(pi)]+=S.r[S.r.length-1].mh;S.r.push(mkReg(pi,5,X,Y0+120,0))}
  else if(id==='bab'){for(const r of S.r)if(SD(r.o)!==SD(pi)&&Math.hypot(r.x-x,r.y-y)<130)hurt(r,280);for(let k=0;k<10;k++){const tx=x+(Math.random()-.5)*220,ty=y+(Math.random()-.5)*220;S.pr.push({a:[SD(pi)?W-40:40,ty],b:[tx,ty],k:2,t:-Math.random()*.5,life:.8})}}
  else if(id==='mem'){for(const r of S.r)if(SD(r.o)!==SD(pi)&&Math.hypot(r.x-x,r.y-y)<130)hurt(r,260);for(let k=0;k<26;k++){const tx=x+(Math.random()-.5)*220,ty=y+(Math.random()-.5)*220;S.pr.push({a:[tx-80,ty-260],b:[tx,ty],k:1,t:-Math.random()*.4,life:.55})}}
- if(S.r.length&&(id==='saf'||id==='leh'||id==='krm'||id==='mog'))S.tot[SD(pi)]+=S.r[S.r.length-1].mh}
+ if(S.r.length&&(id==='saf'||id==='leh'||id==='krm'||id==='mog'||id==='mkd'))S.tot[SD(pi)]+=S.r[S.r.length-1].mh}
 function act(pi,c){if(!S||S.over>=0||phase!=='battle')return;const own=(c.ids||[]).map(i=>S.r.find(r=>r.id===i&&r.o===pi&&!r.dead&&!r.st)).filter(Boolean);
  if(c.c==='mv'&&own.length){const cx=own.reduce((s,r)=>s+r.x,0)/own.length,cy=own.reduce((s,r)=>s+r.y,0)/own.length;
   for(const r of own){r.ord='move';r.tgt=0;r.fa=null;r.tx=Math.max(20,Math.min(W-20,c.x+(r.x-cx)));r.ty2=Math.max(30,Math.min(H-30,c.y+(r.y-cy)))}}
@@ -696,7 +706,7 @@ function sfxSpecial(id){const o=S.p.findIndex(p=>EMP[p.e].id===id);if(o>=0)cryFo
  else if(id==='mem'){for(let i=0;i<14;i++)setTimeout(()=>SFX.arrow(),i*45)}
  else if(id==='hab')SFX.horn([[262,.4,0],[392,.8,.4]],.18);
  else if(id==='rus')SFX.wind();
- else if(id==='krm'){SFX.gallop(16);for(let i=0;i<8;i++)setTimeout(()=>SFX.arrow(),300+i*80)}else if(id==='ven')SFX.horn([[294,.4,0],[440,.8,.4]],.18);else if(id==='mog'){SFX.gallop(18);for(let i=0;i<8;i++)SFX.drum(i*.25,.6);for(let i=0;i<10;i++)setTimeout(()=>SFX.arrow(),400+i*70)}else if(id==='mac'){for(let i=0;i<6;i++)SFX.drum(i*.3);SFX.horn([[392,.3,0],[523,.6,.3]])}else if(id==='bab'){for(let i=0;i<6;i++)setTimeout(()=>SFX.cannon(),i*180)}}
+ else if(id==='krm'){SFX.gallop(16);for(let i=0;i<8;i++)setTimeout(()=>SFX.arrow(),300+i*80)}else if(id==='ven')SFX.horn([[294,.4,0],[440,.8,.4]],.18);else if(id==='mkd'){SFX.gallop(14);SFX.horn([[294,.4,0],[392,.5,.4]],.13);for(let i=0;i<6;i++)SFX.drum(i*.3,.6)}else if(id==='mog'){SFX.gallop(18);for(let i=0;i<8;i++)SFX.drum(i*.25,.6);for(let i=0;i<10;i++)setTimeout(()=>SFX.arrow(),400+i*70)}else if(id==='mac'){for(let i=0;i<6;i++)SFX.drum(i*.3);SFX.horn([[392,.3,0],[523,.6,.3]])}else if(id==='bab'){for(let i=0;i<6;i++)setTimeout(()=>SFX.cannon(),i*180)}}
 
 // ---------- savaş naraları ----------
 const CRY={osm:{l:'tr-TR',c:['Allah Allah!','Hücum!','Saldırın yiğitlerim!','Dayanın!','Ya Allah!'],r:'Kaçıyorlar!',w:'Yaşasın Padişahım!'},
@@ -707,6 +717,7 @@ const CRY={osm:{l:'tr-TR',c:['Allah Allah!','Hücum!','Saldırın yiğitlerim!',
  krm:{l:'tr-TR',c:['Allah Allah!','Hücum!','Ur!'],r:'Kaçıyorlar!',w:'Yaşasın Han!'},
  ven:{l:'it-IT',c:['Avanti!','San Marco!','Viva San Marco!'],r:'Fuggono!',w:'Vittoria!'},
  mac:{l:'hu-HU',c:['Előre!','Rajta!','Hajrá!'],r:'Futnak!',w:'Győzelem!'},
+ mkd:{l:'tr-TR',c:['Alalalai!','Hücum!','Enyalios!','İskender için!'],r:'Kaçıyorlar!',w:'Yaşasın İskender!'},
  mog:{l:'tr-TR',c:['Hurray!','Hücum!','Ur!','Tengri bizimle!'],r:'Kaçıyorlar!',w:'Yaşasın Han!'},
  bab:{l:'hi-IN',c:['Allah Allah!','Hücum!','Ya Ali!'],r:'Kaçıyorlar!',w:'Zafer!'},
  rus:{l:'ru-RU',c:['Ура!','Вперёд!','За Царя!','Держись!'],r:'Бегут!',w:'Победа!'}};
@@ -736,7 +747,7 @@ function chant(kind,vol=.6,n=12,delay=0){if(muted||!au())return;const P=CHANT[ki
 function roar(v=.5,len=1.1){chant('yell',v,10);return;if(muted||!au())return;for(let i=0;i<7;i++){const f=85+Math.random()*70,d=Math.random()*.25;const t0=AC.currentTime+d,o=AC.createOscillator(),b1=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*1.25,t0+.25);o.frequency.linearRampToValueAtTime(f*.9,t0+len);
  b1.type='bandpass';b1.frequency.value=480+Math.random()*320;b1.Q.value=2.5;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v*.06,t0+.12);g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(b1);b1.connect(g);g.connect(master);o.start(t0);o.stop(t0+len+.05)}nz(len,900,.8,v*.12,'bandpass')}
 const BUB=[];function bubble(r,txt){if(!r||BUB.length>8)return;BUB.push({x:r.x,y:r.y,txt:CRYTR[txt]||txt,t:0,o:r.o})}
-const CHK={osm:'allah',saf:'allah',mem:'allah',hab:'hurra',leh:'hurra',rus:'ura',krm:'allah',ven:'hurra',mac:'hurra',bab:'allah',mog:'ura'};
+const CHK={osm:'allah',saf:'allah',mem:'allah',hab:'hurra',leh:'hurra',rus:'ura',krm:'allah',ven:'hurra',mac:'hurra',bab:'allah',mog:'ura',mkd:'hurra'};
 function cryFor(o,kind,r){const id=EMP[S.p[o].e].id,c=CRY[id];const txt=kind==='rout'?c.r:kind==='win'?c.w:pick2(c.c);if(r)bubble(r,txt);const v=o===me?.75:.45,n=o===me?14:10;
  if(kind==='rout')chant('hey',v,n);else if(kind==='win'){chant(CHK[id],v+.1,18);chant(CHK[id],v+.1,18,1.9)}else chant(Math.random()<.65?CHK[id]:'yell',v,n)}
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
@@ -950,11 +961,11 @@ function makeWeapon(w){if(w&&w.cls==='tf'){const g=new THREE.Group();add(g,BOX,w
 const TUFEK={id:900,name:'Tüfek',cls:'tf',st:'xbow',t:'del',dmg:42,spd:.8,reach:80,v:0};
 const CULT={osm:{helm:'turban',trim:0xf4efe4,shield:'round'},saf:{helm:'turban',trim:0xc8102e,shield:'round'},mem:{helm:'turban',trim:0xf6f1e6,shield:'round'},
  hab:{helm:'nasal',trim:0xf2c200,shield:'kite'},leh:{helm:'fur',trim:0xb3202a,shield:'round'},rus:{helm:'fur',trim:0xf0c75e,shield:'round'},
- krm:{helm:'fur',trim:0xf2d04a,shield:'round'},ven:{helm:'nasal',trim:0xe8c45a,shield:'kite'},mac:{helm:'fur',trim:0x3f7a2e,shield:'kite'},bab:{helm:'turban',trim:0xe8c45a,shield:'round'},mog:{helm:'fur',trim:0x2a4fa0,shield:'round'}};
+ krm:{helm:'fur',trim:0xf2d04a,shield:'round'},ven:{helm:'nasal',trim:0xe8c45a,shield:'kite'},mac:{helm:'fur',trim:0x3f7a2e,shield:'kite'},bab:{helm:'turban',trim:0xe8c45a,shield:'round'},mog:{helm:'fur',trim:0x2a4fa0,shield:'round'},mkd:{helm:'nasal',trim:0x5b2a86,shield:'round'}};
 const ARM={osm:{inf:'Mızrak',rng:'tf',cav:'Şamşir',cmd:'Pala'},saf:{inf:'Kanatlı Mızrak',rng:'tf',cav:'Şamşir',cmd:'Şamşir'},mem:{inf:'Mızrak',rng:'Kompozit Yay',cav:'Pala',cmd:'Pala'},
  hab:{inf:'Pika',rng:'tf',cav:'Şövalye Kılıcı',cmd:'Uzun Kılıç'},leh:{inf:'Mızrak',rng:'tf',cav:'Süvari Kargısı',cmd:'Süvari Kılıcı'},rus:{inf:'Teber',rng:'tf',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},
- krm:{inf:'Kısa Mızrak',rng:'Tatar Yayı',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},ven:{inf:'Partizan',rng:'tf',cav:'Şövalye Kılıcı',cmd:'Silahşor Kılıcı'},mac:{inf:'Mızrak',rng:'tf',cav:'Süvari Kılıcı',cmd:'Süvari Kılıcı'},mog:{inf:'Kısa Mızrak',rng:'Tatar Yayı',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},bab:{inf:'Şamşir',rng:'tf',cav:'Kargı',cmd:'Şamşir'}};
-const HEAVY={osm:'Teber',saf:'Teber',mem:'Gürz',hab:'Büyük Kılıç',leh:'Kanatlı Gürz',rus:'Teber',krm:'Topuz',ven:'Teber',mac:'Uzun Kılıç',bab:'Ağır Pala',mog:'Topuz'};
+ krm:{inf:'Kısa Mızrak',rng:'Tatar Yayı',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},ven:{inf:'Partizan',rng:'tf',cav:'Şövalye Kılıcı',cmd:'Silahşor Kılıcı'},mac:{inf:'Mızrak',rng:'tf',cav:'Süvari Kılıcı',cmd:'Süvari Kılıcı'},mog:{inf:'Kısa Mızrak',rng:'Tatar Yayı',cav:'Kırım Kılıcı',cmd:'Kırım Kılıcı'},mkd:{inf:'Mızrak',rng:'Kompozit Yay',cav:'Süvari Kargısı',cmd:'Şövalye Kılıcı'},bab:{inf:'Şamşir',rng:'tf',cav:'Kargı',cmd:'Şamşir'}};
+const HEAVY={osm:'Teber',saf:'Teber',mem:'Gürz',hab:'Büyük Kılıç',leh:'Kanatlı Gürz',rus:'Teber',krm:'Topuz',ven:'Teber',mac:'Uzun Kılıç',bab:'Ağır Pala',mog:'Topuz',mkd:'Pika'};
 function kitFor(o,ty,el,hero){const id=EMP[S.p[o].e].id,A=ARM[id],C=CULT[id];
  if(ty===0){const main=WN(A.inf);return{cult:id,role:'inf',tier:3,main,side:null,shield:twoHand(main)?'none':C.shield}}
  if(ty===1){const side=A.rng==='tf'?TUFEK:WN(A.rng);return{cult:id,role:'arch',tier:2,main:WN('Hançer'),side,shield:'none'}}
@@ -1133,6 +1144,7 @@ function hatFor(head,id,kit){const hero=kit.hero,tier=kit.tier,steel=M(0xa8aeb6,
  else if(id==='krm'){add(head,T2(.13,.14,.12,20),M(0x5a4030,{roughness:1}),0,.2,0,1);add(head,SPHD,M(0x2f7fb8,{roughness:.8}),0,.27,0,.12,.1,.12)}
  else if(id==='ven'){add(head,SPHD,steel,0,.2,0,.142,.12,.152);const br=add(head,TOR(.16,.024),steel,0,.13,0,1);br.rotation.x=Math.PI/2;br.scale.set(1,1.3,1);const f=add(head,CYLD,M(0x8b1a2b),0,.36,.05,.03,.16,.03);f.rotation.x=.4}
  else if(id==='mac'){add(head,T2(.136,.142,.14,20),M(0x2a1a10,{roughness:1}),0,.2,0,1);add(head,SPHD,M(0x3f7a2e,{roughness:.8}),0,.28,0,.12,.08,.12);const f=add(head,CYLD,M(0x111111),.02,.4,-.1,.012,.26,.012);f.rotation.x=-.3}
+ else if(id==='mkd'){const bz=M(0xb08d57,{metalness:.85,roughness:.32});add(head,SPHD,bz,0,.2,0,.14,.13,.15);add(head,BOX,M(0x7a1d3a,{roughness:.9}),0,.37,-.01,.025,.09,.27);add(head,BOX,bz,-.125,.06,.05,.02,.14,.09);add(head,BOX,bz,.125,.06,.05,.02,.14,.09);add(head,BOX,bz,0,.1,-.12,.2,.12,.03)}
  else if(id==='mog'){add(head,SPHD,steel,0,.2,0,.14,.13,.15);add(head,T2(.012,.06,.16,12),steel,0,.36,0,1);add(head,T2(.15,.155,.06,20),M(0x5a3a22,{roughness:1}),0,.15,0,1);add(head,BOX,M(0x5a3a22,{roughness:1}),0,.07,.12,.24,.12,.03);if(tier>=3){const f=add(head,CYLD,M(0x2a4fa0),0,.48,0,.012,.12,.012)}}
  else if(id==='bab'){for(let k=0;k<3;k++){const t=add(head,TOR(.13-k*.01,.048),M(k%2?0xe8c45a:0xf1ece0),0,.17+k*.05,0,1);t.rotation.x=Math.PI/2}add(head,SPHD,white,0,.29,0,.11,.08,.11);add(head,SPHD,gl,0,.26,-.14,.03,.03,.015,false)}
  else{add(head,T2(.1,.13,.2,20),M(0xb3202a,{roughness:.8}),0,.27,0,1);add(head,T2(.15,.15,.08,20),M(0x3a2414,{roughness:1}),0,.18,0,1);add(head,SPHD,M(0x3a2414),0,.38,0,.03)}}
@@ -1614,6 +1626,6 @@ function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);las
  requestAnimationFrame(loop)}
 }
 </script>
-<script>(function(){var B='b20261207d';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='b20261207e';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
