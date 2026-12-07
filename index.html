@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="build" content="b20261207e">
+<meta name="build" content="b20261207f">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -812,11 +812,13 @@ const SPH = new THREE.SphereGeometry(1, 16, 12), BOX = new THREE.BoxGeometry(1, 
 function add(p, g, m, x, y, z, sx, sy, sz, cast){ const o = new THREE.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); if (sx !== undefined) o.scale.set(sx, sy === undefined ? sx : sy, sz === undefined ? sx : sz); o.castShadow = cast !== false; o.receiveShadow = true; p.add(o); return o; }
 const TG = new Map(); const T = (rt, rb, h, seg) => { const k = rt + ',' + rb + ',' + h + ',' + (seg || 7); if (!TG.has(k)) TG.set(k, new THREE.CylinderGeometry(rt, rb, h, seg || 7)); return TG.get(k); };
 const VMAT = new THREE.MeshStandardMaterial({vertexColors:true, roughness:.7, metalness:.2}), VMAT2 = new THREE.MeshStandardMaterial({vertexColors:true, roughness:.7, metalness:.2, side:THREE.DoubleSide});
-function bakeGroup(g){ const ms = g.children.filter(c => c.isMesh && !c.userData.keep); if (ms.length < 2) return; const pos = [], nor = [], col = [], c = new THREE.Color(); let dbl = false;
+const VMET = new THREE.MeshStandardMaterial({vertexColors:true, roughness:.32, metalness:.85});VMAT.metalness=0;VMAT.roughness=.74;VMAT2.metalness=0;VMAT2.roughness=.78;
+function bakeGroup(g){ const all = g.children.filter(c => c.isMesh && !c.userData.keep), met = all.filter(c => c.material.metalness > .5); bakeList(g, met, VMET); bakeList(g, all.filter(c => !met.includes(c)), null); }
+function bakeList(g, ms, forceMat){ if (ms.length < 2) return; const pos = [], nor = [], col = [], c = new THREE.Color(); let dbl = false;
   for (const m of ms){ m.updateMatrix(); const geo = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()); geo.applyMatrix4(m.matrix); const p = geo.attributes.position, n = geo.attributes.normal; c.copy(m.material.color); if (m.material.side === THREE.DoubleSide) dbl = true;
     for (let i = 0; i < p.count; i++){ pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(c.r, c.g, c.b); } g.remove(m); geo.dispose(); }
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); bg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); bg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const mesh = new THREE.Mesh(bg, dbl ? VMAT2 : VMAT); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh); }
+  const mesh = new THREE.Mesh(bg, forceMat || (dbl ? VMAT2 : VMAT)); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh); }
 function bakeRig(root){ const gs = []; root.traverse(o => { if (!o.isMesh) gs.push(o); }); gs.forEach(bakeGroup); }
 let TEAMC = [{tab:0x2a4aa8, name:'Mavi'}, {tab:0xa82a22, name:'Kızıl'}];
 const metal = M(0x9aa0a8, {metalness:.75, roughness:.35}), dmetal = M(0x5a5e64, {metalness:.7, roughness:.45}), leather = M(0x5a3a22), wood = M(0x7a5232), gold = M(0xd9b24a, {metalness:.85, roughness:.3}), cloth2 = M(0xe8e0d0);
@@ -1058,8 +1060,8 @@ function makePerson(o){
     br.push(add(head, SPHD, o.braidMat || o.hairMat, 0, .205, -.03, .125, .045, .1, false)); rig.opt.braids = br;
     const lm = M(0x1a0f08); rig.opt.lashes = []; for (const s of [-1, 1]) rig.opt.lashes.push(add(head, BOX, lm, s * .05, .148, -.123, .045, .008, .01, false)); rig.opt.lashes.push(add(head, BOX, M(0xc0485a), 0, .045, -.12, .045, .012, .012, false)); }
   add(head, SPHD, o.hairShort || M(0x2a1a10), 0, .15, .02, .122, .1, .13);           // short hair under the hat
-  if (o.beardMat) rig.opt.beard = add(head, SPHD, o.beardMat, 0, .03, -.06, .105, .085, .08);
-  if (o.mustache) rig.opt.must = add(head, BOX, o.mustache === true ? M(0x2a1a10) : o.mustache, 0, .065, -.128, .1, .022, .02);
+  if (o.beardMat){ const bg = new THREE.Group(); head.add(bg); rig.opt.beard = bg; add(bg, SPHD, o.beardMat, 0, -.004, -.078, .082, .045, .058); add(bg, SPHD, o.beardMat, 0, -.03, -.09, .05, .045, .04); for (const s of [-1, 1]) add(bg, SPHD, o.beardMat, s * .084, .022, -.05, .018, .04, .045); add(bg, CONE, o.beardMat, 0, -.058, -.094, .03, .045, .03).rotation.x = Math.PI; }
+  if (o.mustache){ const mm = o.mustache === true ? M(0x2a1a10) : o.mustache, mg = new THREE.Group(); head.add(mg); rig.opt.must = mg; for (const s of [-1, 1]){ add(mg, SPHD, mm, s * .024, .062, -.13, .03, .011, .012).rotation.z = -s * .25; add(mg, SPHD, mm, s * .052, .046, -.124, .012, .022, .01).rotation.z = s * .35; } }
   if (o.mask) rig.opt.mask = add(head, BOX, o.mask, 0, .06, -.07, .24, .1, .13);
   if (o.hat){ add(head, T(.3, .3, .02, 24), o.hat, 0, .21, 0, 1).scale.z = .92; add(head, T(.12, .14, .17, 16), o.hat, 0, .3, 0, 1);
     add(head, BOX, M(0x000000, {transparent:true, opacity:.25}), 0, .385, 0, .06, .015, .18, false);
@@ -1475,9 +1477,9 @@ function frame(t,dt){perfT=t;if(!S)return;fxStep(dt);realStep(dt);const R=S.r;le
     if(fight&&!isRanged(curW(u))){u.cd-=dt;if(!u.atk&&u.cd<=0&&!u.blk){const pole=w.st==='pole'||w.st==='pole1';u.atk={dir:mounted?pick(['sag','sol']):pole?'batir':pick(['sag','sol','ust','batir']),t:0,hit:true,tm:timing(w),w};u.cd=rnd(.7,1.9)}if(!u.atk&&Math.random()<dt*.4){u.blk=true;u.blkT=rnd(.4,.8)}}
     if(u.blkT>0){u.blkT-=dt;if(u.blkT<=0)u.blk=false}
     if(u.atk){u.atk.t+=dt;const tm=u.atk.tm;if(!u.atk.fx&&u.atk.t>=tm.wind+tm.strike*.5){u.atk.fx=1;aiStrike(u,w)}if(u.atk.t>=tm.wind+tm.strike+tm.recover)u.atk=null}
-    const vis=d<Math.min(Rv,RDYN)&&visN<VCAP&&Math.hypot(u.x-camera.position.x,u.z-camera.position.z)>1.5;if(vis)visN++;u.near=vis&&d<(TOUCH?12:26);u.rig.root.visible=vis;if(mounted)u.mount.m.g.visible=vis;
+    const camNear=Math.hypot(u.x-camera.position.x,u.z-camera.position.z)<=(window.__camOv?.3:1.5),vis=d<Math.min(Rv,RDYN)&&visN<VCAP&&!camNear;if(vis)visN++;u.near=vis&&d<(TOUCH?12:26);u.rig.root.visible=vis;if(mounted)u.mount.m.g.visible=vis;
     if(vis){ao(u.x,u.z,mounted?1.3:.9,mounted?2.8:.9,mounted?u.mount.face:u.face);if(mounted){horseAnim(u.mount,dt);u.rig.root.rotation.y=0;poseRider(u,dt);blinkOnly(u.rig)}else{u.rig.root.position.set(u.x,u.wade||0,u.z);u.rig.root.rotation.y=u.face;poseUnitD(u,dt,t)}}
-    else drawImp(u.x,u.z,u.face,E,mounted)}
+    else if(!camNear)drawImp(u.x,u.z,u.face,E,mounted)}
    else{drawImp(q.x,q.z,fa,E,MNT(r.ty))}}}
  function drawImp(x,z,f,E,horse){if(imN>=CAPI)return;dmy.position.set(x,horse?.95:0,z);dmy.rotation.set(0,f,0);dmy.scale.set(1,1,1);dmy.updateMatrix();imB.setMatrixAt(imN,dmy.matrix);imH.setMatrixAt(imN,dmy.matrix);imB.setColorAt(imN,tmpC.set(E.c).convertSRGBToLinear());imN++;
   if(horse){dmy.position.y=0;dmy.updateMatrix();imHo.setMatrixAt(hoN++,dmy.matrix)}}
@@ -1499,7 +1501,7 @@ function frame(t,dt){perfT=t;if(!S)return;fxStep(dt);realStep(dt);const R=S.r;le
  // camera (WARSALT style third person)
  const mounted=!!P.mount,dist=mounted?7.2:3.6,up=mounted?2.7:1.75,side=mounted?.5:.55,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),spn=Math.sin(pitch),tx=P.x,tz=P.z,ty=mounted?1.2:0;
  camera.position.set(tx+sy*dist*cp+cy*side,ty+up+spn*dist,tz+cy*dist*cp-sy*side);if(camera.position.y<.4)camera.position.y=.4;
- camera.lookAt(tx-sy*6+cy*side,ty+1.5-spn*4,tz-cy*6-sy*side);
+ camera.lookAt(tx-sy*6+cy*side,ty+1.5-spn*4,tz-cy*6-sy*side);if(window.__camOv){const o=window.__camOv();if(o){camera.position.copy(o.p);camera.lookAt(o.t)}}
  sun.position.set(P.x+SUNV.x*100,SUNV.y*100,P.z+SUNV.z*100);sun.target.position.set(P.x,0,P.z);sun.target.updateMatrixWorld();
  shT-=dt;if(shT<=0&&!TOUCH){shT=.4;const sh=u=>{const want=Math.hypot(u.x-P.x,u.z-P.z)<24;if(u._sh!==want){u._sh=want;u.rig.meshes.forEach(m=>m.castShadow=want);if(u.mount)u.mount.m.g.traverse(o=>{if(o.isMesh)o.castShadow=want})}};for(const s of SOL.values())sh(s.u);for(const c of CORPSE)sh(c.u);sh(P)}
  rainStep(dt);renderer.render(scene,camera);
@@ -1536,7 +1538,7 @@ function enter(rid){const r=S.r.find(x=>x.id===rid);if(!r)return;if(curS!==S){cl
  $('w3help').style.opacity=1;setTimeout(()=>$('w3help').style.opacity=.35,9000)}
 function exit(msg){if(!w3on)return;w3on=false;box.style.display='none';if(document.pointerLockElement)document.exitPointerLock();if(P){scene.remove(P.rig.root);if(P.mount)scene.remove(P.mount.m.g);P=null}
  $('zoom').style.display='';if(phase==='battle'){$('ctlB').classList.add('on');if(fmode===1&&S.r.some(r=>r.id===PRID&&!r.st))send({c:'st',ids:[PRID]})}if(msg)banner(msg,2500);fit()}
-weather();if(location.hash==='#vitrin')window.__w3={turn:d=>{yaw+=d},pitch:v=>{pitch=v},bleed:(n)=>{const v=foeNear(P.x,P.z,-1,30);if(v)hitFx(v,P,n||8,true);return !!v},fire,aimTest:()=>{let n=0,f=null;for(const s of SOL.values()){const u=s.u;if(u.dead||!u.kit.side||u.kit.side.st!=='xbow'||u.mount)continue;if(!f){f=u;P.x=u.x+2.5;P.z=u.z+3.5}if(Math.hypot(u.x-f.x,u.z-f.z)>8)continue;u.forceAim=1;u.aimP=new THREE.Vector3(u.x-Math.sin(u.face)*30,1.4,u.z-Math.cos(u.face)*30);if(n++%2)u.recoil=1.3}if(!n){const r=S.r.find(r=>r.o===me&&r.ty===1);if(r){P.x=r.x/10+3;P.z=r.y/10+4}return -1}return n}};
+weather();if(location.hash==='#vitrin')window.__w3={turn:d=>{yaw+=d},pitch:v=>{pitch=v},bleed:(n)=>{const v=foeNear(P.x,P.z,-1,30);if(v)hitFx(v,P,n||8,true);return !!v},portrait:(k)=>{const L=[...SOL.values()].map(s=>s.u).filter(u=>!u.dead&&u.rig.root.visible&&!u.mount).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));const u=L[k||0];if(!u)return false;window.__camOv=()=>{const h=new THREE.Vector3(0,.1,0);u.rig.head.localToWorld(h);const c=new THREE.Vector3(.12,.12,-.8);u.rig.head.localToWorld(c);return{p:c,t:h}};return true},fire,aimTest:()=>{let n=0,f=null;for(const s of SOL.values()){const u=s.u;if(u.dead||!u.kit.side||u.kit.side.st!=='xbow'||u.mount)continue;if(!f){f=u;P.x=u.x+2.5;P.z=u.z+3.5}if(Math.hypot(u.x-f.x,u.z-f.z)>8)continue;u.forceAim=1;u.aimP=new THREE.Vector3(u.x-Math.sin(u.face)*30,1.4,u.z-Math.cos(u.face)*30);if(n++%2)u.recoil=1.3}if(!n){const r=S.r.find(r=>r.o===me&&r.ty===1);if(r){P.x=r.x/10+3;P.z=r.y/10+4}return -1}return n}};
 function dispose(){clear();box.remove();renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss()}
 return{enter,exit,frame,clear,weather,dispose};
 
@@ -1626,6 +1628,6 @@ function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);las
  requestAnimationFrame(loop)}
 }
 </script>
-<script>(function(){var B='b20261207e';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='b20261207f';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
