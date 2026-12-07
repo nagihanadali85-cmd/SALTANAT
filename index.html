@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="build" content="b20261207c">
+<meta name="build" content="b20261207d">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -343,6 +343,7 @@ const C2=(ad,b,bil)=>({ad,b,bd:BD[b],bil});
  ['mac',[C2('Pál Kinizsi','agir','Dev yapılı Pál Kinizsi 1479’da Ekmek Tarlası (Kenyérmező) Savaşı’nda Osmanlı akıncılarını yendi.'),C2('Zrínyi Miklós','savunma','Zrínyi Miklós 1566’da Zigetvar Kalesi’ni Kanuni Sultan Süleyman’ın ordusuna karşı son nefesine kadar savundu.')]],
  ['bab',[C2('Hümayun','hiz','Babür’ün oğlu Hümayun tahtını kaybetti, Safevi yardımıyla 1555’te Delhi’yi geri aldı.'),C2('Bayram Han','agir','Bayram Han genç Ekber Şah’ın naibiydi; 1556’daki İkinci Panipat Savaşı’nda Babür ordusunu zafere taşıdı.')]]
 ].forEach(([k,l])=>CMD[k].push(...l));
+CMD.osm.push({ad:'Yıldırım Bayezid',b:'hiz',bd:'Bütün birlikler %12 daha hızlı.',bil:'Yıldırım Bayezid, ordusunu şimşek gibi hızlı yürüttüğü için “Yıldırım” lakabını aldı; 1396’da Niğbolu’da büyük Haçlı ordusunu yendi.'});
 CMD.mog=[{ad:'Cengiz Han',b:'hucum',bd:'Atlı hücumları çok daha sert.',bil:'Temuçin 1206’da kurultayda “Cengiz Han” unvanını aldı; dağınık bozkır boylarını birleştirip Çin’den Harezm’e kadar uzanan bir imparatorluk kurdu.'},
  {ad:'Subutay Bahadır',b:'hiz',bd:BD.hiz,bil:'Subutay, Cengiz Han’ın en büyük generaliydi; 1241’de Macaristan’da Mohi (Şayo) Savaşı’nı kazandı.'},
  {ad:'Cebe Noyan',b:'menzil',bd:BD.menzil,bil:'Usta okçu Cebe, bir savaşta Cengiz Han’ın atını vurdu; Cengiz onu cezalandırmak yerine komutanı yaptı.'},
@@ -1613,6 +1614,6 @@ function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);las
  requestAnimationFrame(loop)}
 }
 </script>
-<script>(function(){var B='b20261207c';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='b20261207d';try{if(location.protocol!=='https:')return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==B&&sessionStorage.getItem('sl-rl')!==m[1]){sessionStorage.setItem('sl-rl',m[1]);location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
